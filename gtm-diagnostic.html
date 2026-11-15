@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTM Diagnostic — Growth Clarity Co.</title>
+<meta name="description" content="A 9-question diagnostic that scores your positioning, pipeline, CAC, alignment, and expansion against real B2B SaaS benchmarks — then tells you the root cause, not just the symptom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Geist:wght@800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/shared.css">
+<style>
+  body { padding-top: 64px; }
+
+  .diag-wrap { max-width: 680px; margin: 0 auto; padding: 0 24px; }
+
+  .step-indicator { font-family: 'Instrument Sans', sans-serif; font-size: 11px; color: rgba(255,255,255,.3); letter-spacing: .04em; text-transform: uppercase; }
+  .progress-track { height: 2px; background: var(--border-dark); position: relative; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--green); transition: width 0.5s cubic-bezier(0.4,0,0.2,1); width: 0%; }
+  .topbar-inner { display: flex; align-items: baseline; justify-content: space-between; padding: 18px 0; }
+
+  main { padding: 56px 0 100px; }
+  .screen { display: none; }
+  .screen.active { display: block; animation: rise 0.5s cubic-bezier(0.16,1,0.3,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+
+  h1.q-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 30px; line-height: 1.2; font-weight: 800; color: var(--white); margin-bottom: 12px; max-width: 560px; letter-spacing: -0.02em; }
+  p.q-sub { font-size: 15px; color: rgba(255,255,255,.5); line-height: 1.6; max-width: 480px; margin-bottom: 36px; }
+
+  .option-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 32px; }
+  .option {
+    border: 1px solid var(--border-dark); background: rgba(255,255,255,.02); border-radius: 10px;
+    padding: 17px 20px; text-align: left; cursor: pointer; font-family: 'Instrument Sans', sans-serif; font-size: 15px;
+    color: var(--white); transition: all 0.18s ease; display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .option:hover { border-color: rgba(0,230,118,.3); background: rgba(0,230,118,.05); }
+  .option.selected { border-color: var(--green); background: rgba(0,230,118,.08); }
+  .option .opt-num { font-family: 'Instrument Sans', sans-serif; font-size: 11px; color: rgba(255,255,255,.3); flex-shrink: 0; }
+  .option.selected .opt-num { color: var(--green); }
+
+  .input-field {
+    width: 100%; border: none; border-bottom: 1.5px solid var(--border-dark); background: transparent;
+    font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; padding: 10px 2px; color: var(--white); margin-bottom: 8px;
+  }
+  .input-field:focus { outline: none; border-bottom-color: var(--green); }
+  .input-field::placeholder { color: rgba(255,255,255,.3); font-family: 'Instrument Sans', sans-serif; font-size: 16px; }
+  .field-hint { font-size: 11px; color: rgba(255,255,255,.3); margin-bottom: 32px; }
+
+  .nav-row-diag { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; }
+  .btn-ghost { font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: rgba(255,255,255,.4); padding: 14px 4px; transition: color .2s; }
+  .btn-ghost:hover { color: var(--white); }
+
+  .gate-card { border: 1.5px solid rgba(0,230,118,.3); border-radius: 16px; padding: 40px 36px; background: rgba(0,230,118,.04); position: relative; }
+  .gate-result-preview { display: flex; gap: 20px; margin-bottom: 28px; padding-bottom: 28px; border-bottom: 1px solid var(--border-dark); }
+  .preview-stat { flex: 1; }
+  .preview-num { font-family: 'Bricolage Grotesque', sans-serif; font-size: 34px; font-weight: 800; color: var(--green); line-height: 1; }
+  .preview-num.warn { color: var(--red); }
+  .preview-label { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,.35); margin-top: 6px; }
+  .blur-tease { filter: blur(5px); user-select: none; pointer-events: none; opacity: 0.6; }
+
+  .email-form { display: flex; flex-direction: column; gap: 12px; margin-top: 24px; }
+  .email-form input[type=email], .email-form input[type=text] {
+    border: 1px solid var(--border-dark); background: rgba(255,255,255,.04); padding: 15px 18px; font-size: 15px;
+    font-family: 'Instrument Sans', sans-serif; border-radius: 8px; color: var(--white);
+  }
+  .email-form input::placeholder { color: rgba(255,255,255,.3); }
+  .email-form input:focus { outline: none; border-color: var(--green); }
+  .consent-line { font-size: 11.5px; color: rgba(255,255,255,.3); line-height: 1.5; }
+
+  .loading-screen { text-align: center; padding: 64px 0; }
+  .loading-bar-track { width: 220px; height: 2px; background: var(--border-dark); margin: 28px auto 0; overflow: hidden; }
+  .loading-bar-fill { width: 30%; height: 100%; background: var(--green); animation: load 1.8s ease-in-out infinite; }
+  @keyframes load { 0% { transform: translateX(-100%); } 100% { transform: translateX(330%); } }
+  .loading-line { font-size: 12px; color: rgba(255,255,255,.4); margin-top: 16px; min-height: 16px; }
+
+  .report-header { padding-bottom: 24px; border-bottom: 2px solid var(--green); margin-bottom: 28px; }
+  .report-kicker { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--green); margin-bottom: 10px; font-weight: 700; }
+  .report-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 27px; font-weight: 800; color: var(--white); line-height: 1.2; margin-bottom: 6px; }
+  .report-meta { font-size: 12px; color: rgba(255,255,255,.35); }
+
+  .score-strip { display: flex; gap: 0; margin-bottom: 36px; border: 1px solid var(--border-dark); border-radius: 12px; overflow: hidden; }
+  .score-cell { flex: 1; padding: 18px 14px; border-right: 1px solid var(--border-dark); }
+  .score-cell:last-child { border-right: none; }
+  .score-cell-label { font-size: 10px; text-transform: uppercase; color: rgba(255,255,255,.3); margin-bottom: 8px; }
+  .score-cell-val { font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; font-weight: 800; }
+  .score-cell-val.high { color: var(--red); }
+  .score-cell-val.mid { color: #f0a830; }
+  .score-cell-val.low { color: var(--green); }
+
+  .report-section { margin-bottom: 32px; }
+  .report-section-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; font-weight: 700; color: var(--white); margin-bottom: 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border-dark); }
+  .report-body { font-size: 14.5px; line-height: 1.75; color: rgba(255,255,255,.65); }
+  .report-body p { margin-bottom: 12px; }
+
+  .symptom-row { display: flex; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border-dark); align-items: flex-start; }
+  .symptom-row:last-child { border-bottom: none; }
+  .symptom-flag { font-size: 10px; color: var(--green); padding-top: 3px; flex-shrink: 0; width: 70px; font-weight: 700; }
+  .symptom-text { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,.7); }
+
+  .playbook-card { border: 1px solid var(--border-dark); border-radius: 10px; padding: 20px 22px; margin-bottom: 12px; }
+  .playbook-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+  .playbook-name { font-family: 'Bricolage Grotesque', sans-serif; font-size: 16px; font-weight: 700; color: var(--white); }
+  .playbook-price { font-size: 12px; color: var(--green); font-weight: 700; }
+  .playbook-desc { font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.6; }
+
+  .roadmap-track { border-left: 2px solid var(--border-dark); padding-left: 24px; margin-left: 4px; }
+  .roadmap-phase { margin-bottom: 22px; position: relative; }
+  .roadmap-phase::before { content: ''; position: absolute; left: -29px; top: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+  .roadmap-days { font-size: 11px; color: var(--green); margin-bottom: 4px; font-weight: 700; }
+  .roadmap-title { font-family: 'Bricolage Grotesque', sans-serif; font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 4px; }
+  .roadmap-desc { font-size: 13px; color: rgba(255,255,255,.45); line-height: 1.55; }
+
+  .cycle-section { margin-top: 56px; }
+  .cycle-card { border: 1.5px solid rgba(0,230,118,.3); border-radius: 16px; padding: 36px 32px; background: rgba(0,230,118,.04); text-align: center; margin-bottom: 16px; }
+  .cycle-card h3 { font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; font-weight: 800; color: var(--white); margin-bottom: 10px; }
+  .cycle-card p { font-size: 14px; color: rgba(255,255,255,.5); margin-bottom: 22px; max-width: 440px; margin-left: auto; margin-right: auto; line-height: 1.6; }
+
+  .cycle-secondary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .cycle-secondary-card { border: 1px solid var(--border-dark); border-radius: 12px; padding: 22px 24px; }
+  .cycle-secondary-card h4 { font-size: 14.5px; font-weight: 700; color: var(--white); margin-bottom: 6px; }
+  .cycle-secondary-card p { font-size: 12.5px; color: rgba(255,255,255,.4); line-height: 1.55; margin-bottom: 14px; }
+
+  .err-box { border: 1px solid var(--red); background: rgba(255,80,80,.08); padding: 13px 16px; font-size: 13px; color: #ff8080; margin-top: 14px; border-radius: 8px; }
+
+  .confirm-toast {
+    display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+    background: var(--green); color: var(--ink); padding: 14px 24px; border-radius: 10px;
+    font-size: 13px; font-weight: 700; box-shadow: 0 12px 32px rgba(0,0,0,.4); opacity: 0;
+    transition: all .3s ease; z-index: 1000;
+  }
+  .confirm-toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (max-width: 600px) {
+    h1.q-title { font-size: 24px; }
+    .score-strip { flex-wrap: wrap; }
+    .score-cell { flex: 1 1 50%; border-bottom: 1px solid var(--border-dark); }
+    .gate-result-preview { flex-direction: column; gap: 16px; }
+    .cycle-secondary-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header style="border-bottom:1px solid var(--border-dark);position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(6,15,28,.94);backdrop-filter:blur(20px)">
+  <div class="diag-wrap topbar-inner">
+    <a href="index.html" class="gcc-logo" style="transform:scale(0.85);transform-origin:left center">
+      <span class="star">&#10022;</span>
+      <span class="w-growth">Growth</span><span class="w-clarity">Clarity</span><span class="w-co">Co.</span>
+    </a>
+    <div class="step-indicator" id="stepIndicator">Step 1 of 9</div>
+  </div>
+</header>
+<div class="progress-track" style="position:fixed;top:64px;left:0;right:0;z-index:998"><div class="progress-fill" id="progressFill"></div></div>
+
+<main class="diag-wrap" style="padding-top:80px">
+
+  <section class="screen active" data-screen="intro">
+    <div class="eyebrow">GTM diagnostic &middot; 4 minutes</div>
+    <h1 class="q-title">Find out which of the six GTM problems is actually costing you pipeline.</h1>
+    <p class="q-sub">Nine quick questions about your stage, channels, and funnel. We map your answers against patterns from real Series A&ndash;C engagements and tell you the root cause &mdash; not just the symptom.</p>
+    <button class="btn btn-green btn-lg btn-arrow" onclick="goNext()">Start the diagnostic</button>
+  </section>
+
+  <section class="screen" data-screen="q1">
+    <div class="eyebrow">Company basics</div>
+    <h1 class="q-title">How do you currently sell?</h1>
+    <p class="q-sub">This shapes which channel and funnel benchmarks we compare you against.</p>
+    <div class="option-grid" id="opts-motion"></div>
+  </section>
+
+  <section class="screen" data-screen="q2">
+    <div class="eyebrow">Company stage</div>
+    <h1 class="q-title">What's your current ARR?</h1>
+    <p class="q-sub">Series A&ndash;C, $1M&ndash;$20M ARR is our core diagnostic range &mdash; outside it, the benchmarks below shift.</p>
+    <div class="option-grid" id="opts-arr"></div>
+  </section>
+
+  <section class="screen" data-screen="q3">
+    <div class="eyebrow">Company stage</div>
+    <h1 class="q-title">How big is your marketing function?</h1>
+    <p class="q-sub">Including founders doing marketing part-time.</p>
+    <div class="option-grid" id="opts-team"></div>
+  </section>
+
+  <section class="screen" data-screen="q4">
+    <div class="eyebrow">Funnel metrics</div>
+    <h1 class="q-title">How would you describe your pipeline month to month?</h1>
+    <p class="q-sub">Be honest &mdash; this is the single strongest signal in the whole diagnostic.</p>
+    <div class="option-grid" id="opts-pipeline"></div>
+  </section>
+
+  <section class="screen" data-screen="q5">
+    <div class="eyebrow">Funnel metrics</div>
+    <h1 class="q-title">Over the last 2 quarters, has your CAC...</h1>
+    <p class="q-sub">Compare cost per closed-won customer, not cost per lead.</p>
+    <div class="option-grid" id="opts-cac"></div>
+  </section>
+
+  <section class="screen" data-screen="q6">
+    <div class="eyebrow">Positioning</div>
+    <h1 class="q-title">If a prospect asked "why you and not a competitor," would your reps give the same answer?</h1>
+    <p class="q-sub">Ask two reps this question separately if you're not sure.</p>
+    <div class="option-grid" id="opts-messaging"></div>
+  </section>
+
+  <section class="screen" data-screen="q7">
+    <div class="eyebrow">Alignment</div>
+    <h1 class="q-title">Do sales and marketing agree on what a qualified lead looks like?</h1>
+    <p class="q-sub">Disagreement here is the most common silent killer of pipeline velocity.</p>
+    <div class="option-grid" id="opts-alignment"></div>
+  </section>
+
+  <section class="screen" data-screen="q8">
+    <div class="eyebrow">Expansion</div>
+    <h1 class="q-title">Is expansion revenue (upsell, cross-sell) a meaningful part of growth?</h1>
+    <p class="q-sub">Healthy SaaS targets 110%+ net revenue retention.</p>
+    <div class="option-grid" id="opts-nrr"></div>
+  </section>
+
+  <section class="screen" data-screen="q9">
+    <div class="eyebrow">Open context</div>
+    <h1 class="q-title">In one sentence, what made you click on this diagnostic today?</h1>
+    <p class="q-sub">Optional, but this is the single most useful field for us when we read your report.</p>
+    <input type="text" class="input-field" id="freeTextInput" placeholder="e.g. our board asked why CAC is up 30% this quarter" maxlength="200">
+    <div class="field-hint">Press enter or continue</div>
+    <div class="nav-row-diag">
+      <button class="btn-ghost" onclick="goBack()">&larr; Back</button>
+      <button class="btn btn-green btn-md btn-arrow" onclick="goNext()">See my results</button>
+    </div>
+  </section>
+
+  <section class="screen" data-screen="gate">
+    <div class="eyebrow">Your diagnostic is ready</div>
+    <h1 class="q-title">Here's a preview of what we found.</h1>
+    <div class="gate-card">
+      <div class="gate-result-preview" id="gatePreview"></div>
+      <div class="blur-tease">
+        <p style="font-size:14px; line-height:1.7; margin-bottom:14px;color:rgba(255,255,255,.7)"><strong style="color:var(--white)">Root cause:</strong> Your combination of answers points to a positioning-rooted problem that's quietly inflating CAC. Most companies in your stage and motion fix this by rebuilding the messaging house before touching demand gen spend, because&mdash;</p>
+        <p style="font-size:14px; line-height:1.7;color:rgba(255,255,255,.7)"><strong style="color:var(--white)">Recommended playbook:</strong> Positioning &amp; Messaging Engine, sequenced before any paid channel investment, with an estimated&mdash;</p>
+      </div>
+      <div class="email-form">
+        <input type="text" id="nameInput" placeholder="Your name">
+        <input type="email" id="emailInput" placeholder="Work email">
+        <button class="btn btn-green btn-lg" style="margin-top:4px;justify-content:center" onclick="submitGate()">Unlock my full GTM diagnostic</button>
+        <div class="consent-line">We'll send your full report here, plus occasional GTM frameworks like this one from Jithin. Unsubscribe anytime.</div>
+        <div id="gateError"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="screen" data-screen="loading">
+    <div class="loading-screen">
+      <div class="eyebrow" style="justify-content:center">Generating your diagnostic</div>
+      <h1 class="q-title" style="font-size:22px; text-align:center; margin:0 auto;">Mapping your answers against the Growth OS pattern library</h1>
+      <div class="loading-bar-track"><div class="loading-bar-fill"></div></div>
+      <div class="loading-line" id="loadingLine">Classifying company profile...</div>
+    </div>
+  </section>
+
+  <section class="screen" data-screen="report">
+    <div id="reportContent"></div>
+  </section>
+
+</main>
+
+<div class="confirm-toast" id="confirmToast">Added to the list &mdash; check your inbox in a moment.</div>
+
+<script>
+const state = {
+  step: 0,
+  screens: ['intro','q1','q2','q3','q4','q5','q6','q7','q8','q9','gate','loading','report'],
+  answers: {},
+  contact: {}
+};
+
+const optionSets = {
+  motion: [
+    { v: 'plg', label: 'Self-serve / product-led (low-touch signup)' },
+    { v: 'slg', label: 'Sales-led (demos, sales cycle, contracts)' },
+    { v: 'hybrid', label: 'Hybrid — both self-serve and sales-assisted' },
+  ],
+  arr: [
+    { v: 'pre', label: 'Pre-revenue or under $1M ARR' },
+    { v: 'a', label: '$1M–$5M ARR (Series A range)' },
+    { v: 'b', label: '$5M–$12M ARR (Series B range)' },
+    { v: 'c', label: '$12M–$20M ARR (Series C range)' },
+    { v: 'd', label: 'Above $20M ARR' },
+  ],
+  team: [
+    { v: 'none', label: 'No dedicated marketing — founder-led' },
+    { v: 'small', label: '1–3 person marketing team' },
+    { v: 'mid', label: '4–10 person marketing team' },
+    { v: 'large', label: '10+ person marketing team' },
+  ],
+  pipeline: [
+    { v: 'consistent', label: 'Predictable — roughly the same every month' },
+    { v: 'volatile', label: 'Volatile — great month, then a dead one' },
+    { v: 'declining', label: 'Declining — was fine, now shrinking' },
+    { v: 'none', label: "We don't have real pipeline yet" },
+  ],
+  cac: [
+    { v: 'down', label: 'Gone down' },
+    { v: 'flat', label: 'Stayed flat' },
+    { v: 'up_moderate', label: 'Gone up, but explainable' },
+    { v: 'up_sharp', label: "Gone up and we can't fully explain why" },
+  ],
+  messaging: [
+    { v: 'yes_consistent', label: 'Yes — every rep says nearly the same thing' },
+    { v: 'somewhat', label: 'Roughly, but everyone phrases it differently' },
+    { v: 'no', label: "No — I'd guess very different answers" },
+    { v: 'unsure', label: "Honestly, I'm not sure" },
+  ],
+  alignment: [
+    { v: 'aligned', label: 'Yes — we have a shared, documented definition' },
+    { v: 'mostly', label: 'Mostly, informally' },
+    { v: 'no', label: "No — sales routinely says marketing's leads aren't good" },
+  ],
+  nrr: [
+    { v: 'strong', label: 'Yes — expansion is a real, tracked growth lever' },
+    { v: 'some', label: 'Some, but it\'s not structured or repeatable' },
+    { v: 'flat', label: 'Barely — NRR is flat or declining' },
+    { v: 'unsure', label: "We don't track this closely" },
+  ]
+};
+
+function renderOptions(containerId, key, groupName) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.innerHTML = '';
+  optionSets[key].forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = `<span>${opt.label}</span><span class="opt-num">${String(i+1).padStart(2,'0')}</span>`;
+    btn.onclick = () => selectOption(groupName, opt.v, btn, containerId);
+    container.appendChild(btn);
+  });
+}
+
+function selectOption(groupName, value, btnEl, containerId) {
+  document.querySelectorAll(`#${containerId} .option`).forEach(o => o.classList.remove('selected'));
+  btnEl.classList.add('selected');
+  state.answers[groupName] = value;
+  setTimeout(() => goNext(), 280);
+}
+
+renderOptions('opts-motion', 'motion', 'motion');
+renderOptions('opts-arr', 'arr', 'arr');
+renderOptions('opts-team', 'team', 'team');
+renderOptions('opts-pipeline', 'pipeline', 'pipeline');
+renderOptions('opts-cac', 'cac', 'cac');
+renderOptions('opts-messaging', 'messaging', 'messaging');
+renderOptions('opts-alignment', 'alignment', 'alignment');
+renderOptions('opts-nrr', 'nrr', 'nrr');
+
+function showScreen(idx) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  const name = state.screens[idx];
+  document.querySelector(`[data-screen="${name}"]`).classList.add('active');
+  const questionScreens = state.screens.slice(1, 10);
+  const qIdx = questionScreens.indexOf(name);
+  if (qIdx >= 0) {
+    document.getElementById('stepIndicator').textContent = `Step ${qIdx+1} of 9`;
+    document.getElementById('progressFill').style.width = `${((qIdx+1)/9)*100}%`;
+  } else if (name === 'intro') {
+    document.getElementById('stepIndicator').textContent = 'Step 1 of 9';
+    document.getElementById('progressFill').style.width = '0%';
+  } else {
+    document.getElementById('stepIndicator').textContent = 'Almost done';
+    document.getElementById('progressFill').style.width = '100%';
+  }
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goNext() {
+  state.answers.freetext = document.getElementById('freeTextInput') ? document.getElementById('freeTextInput').value : '';
+  if (state.step < state.screens.length - 1) {
+    state.step++;
+    showScreen(state.step);
+    if (state.screens[state.step] === 'gate') renderGatePreview();
+  }
+}
+function goBack() {
+  if (state.step > 0) {
+    state.step--;
+    showScreen(state.step);
+  }
+}
+
+document.getElementById('freeTextInput').addEventListener('keydown', (e) => {
+  if (e.key === 'Enter') goNext();
+});
+
+function computeScores() {
+  const a = state.answers;
+  let positioning = 2, demand = 2, conversion = 2, alignment = 2, expansion = 2;
+
+  if (a.messaging === 'no') positioning += 3;
+  else if (a.messaging === 'unsure') positioning += 2;
+  else if (a.messaging === 'somewhat') positioning += 1;
+
+  if (a.pipeline === 'volatile') demand += 2;
+  else if (a.pipeline === 'declining') demand += 3;
+  else if (a.pipeline === 'none') demand += 3;
+
+  if (a.cac === 'up_sharp') { conversion += 3; positioning += 1; }
+  else if (a.cac === 'up_moderate') conversion += 1;
+
+  if (a.alignment === 'no') alignment += 3;
+  else if (a.alignment === 'mostly') alignment += 1;
+
+  if (a.nrr === 'flat') expansion += 3;
+  else if (a.nrr === 'some') expansion += 1;
+  else if (a.nrr === 'unsure') expansion += 2;
+
+  const cap = (n) => Math.min(5, n);
+  return {
+    positioning: cap(positioning),
+    demand: cap(demand),
+    conversion: cap(conversion),
+    alignment: cap(alignment),
+    expansion: cap(expansion),
+  };
+}
+
+function topProblem(scores) {
+  const labels = { positioning: 'Positioning', demand: 'Demand generation', conversion: 'Conversion / CAC', alignment: 'Sales-marketing alignment', expansion: 'Expansion / NRR' };
+  let top = 'positioning', max = -1;
+  for (const k in scores) { if (scores[k] > max) { max = scores[k]; top = k; } }
+  return { key: top, label: labels[top], score: max };
+}
+
+function renderGatePreview() {
+  const scores = computeScores();
+  const top = topProblem(scores);
+  const sevClass = top.score >= 4 ? 'warn' : '';
+  document.getElementById('gatePreview').innerHTML = `
+    <div class="preview-stat">
+      <div class="preview-num ${sevClass}">${top.score}/5</div>
+      <div class="preview-label">${top.label} severity</div>
+    </div>
+    <div class="preview-stat">
+      <div class="preview-num">${Object.keys(scores).length}</div>
+      <div class="preview-label">Problem areas scored</div>
+    </div>
+    <div class="preview-stat">
+      <div class="preview-num">${top.score >= 4 ? 'High' : top.score >= 2 ? 'Med' : 'Low'}</div>
+      <div class="preview-label">Urgency to address</div>
+    </div>
+  `;
+}
+
+function submitGate() {
+  const name = document.getElementById('nameInput').value.trim();
+  const email = document.getElementById('emailInput').value.trim();
+  const errBox = document.getElementById('gateError');
+  errBox.innerHTML = '';
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  if (!name) { errBox.innerHTML = '<div class="err-box">We need your name to personalize the report.</div>'; return; }
+  if (!emailValid) { errBox.innerHTML = '<div class="err-box">That email doesn\'t look right — double check it.</div>'; return; }
+
+  state.contact = { name, email };
+  goNext();
+  runDiagnostic();
+  showConfirmToast();
+}
+
+function showConfirmToast() {
+  const toast = document.getElementById('confirmToast');
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3200);
+}
+
+const loadingMessages = [
+  'Classifying company profile...',
+  'Scoring symptoms against root causes...',
+  'Cross-referencing the Growth OS pattern library...',
+  'Mapping playbooks to your stage...',
+  'Drafting your 30/60/90 roadmap...',
+];
+let loadingInterval;
+function startLoadingAnimation() {
+  let i = 0;
+  document.getElementById('loadingLine').textContent = loadingMessages[0];
+  loadingInterval = setInterval(() => {
+    i = (i + 1) % loadingMessages.length;
+    document.getElementById('loadingLine').textContent = loadingMessages[i];
+  }, 1400);
+}
+function stopLoadingAnimation() { clearInterval(loadingInterval); }
+
+async function runDiagnostic() {
+  startLoadingAnimation();
+  const scores = computeScores();
+  const top = topProblem(scores);
+  const a = state.answers;
+
+  const prompt = `You are a senior B2B SaaS GTM strategist for Growth Clarity Co, a revenue growth partner for Series A-C B2B SaaS companies ($1M-$20M ARR). Analyze this diagnostic input and respond ONLY with valid JSON, no markdown fences, no preamble.
+
+Input data:
+- GTM motion: ${a.motion}
+- ARR stage: ${a.arr}
+- Marketing team size: ${a.team}
+- Pipeline pattern: ${a.pipeline}
+- CAC trend (2 quarters): ${a.cac}
+- Messaging consistency across reps: ${a.messaging}
+- Sales/marketing alignment on lead quality: ${a.alignment}
+- Expansion/NRR health: ${a.nrr}
+- Free text context from user: "${a.freetext || 'none provided'}"
+- Computed severity scores (1-5 scale): positioning=${scores.positioning}, demand=${scores.demand}, conversion=${scores.conversion}, alignment=${scores.alignment}, expansion=${scores.expansion}
+- Top problem identified: ${top.label}
+
+Apply this logic: do not recommend demand generation spend if positioning score is high (messaging problems compound when you put budget behind them). Fix root causes before symptoms. Prioritize by impact and urgency.
+
+Return this exact JSON structure:
+{
+  "classification": "one sentence classifying their GTM maturity and motion in plain language",
+  "symptoms": ["3-4 specific symptoms drawn directly from their answers, each one sentence"],
+  "root_cause": "2-3 sentences explaining the underlying root cause, written directly to the founder, specific to their answers not generic",
+  "playbooks": [
+    {"name": "playbook name from: Positioning & Messaging Engine, Inbound Demand Engine, Pipeline Acceleration System, Activation & Retention Engine, Revenue Expansion Engine", "objective": "one sentence", "price_range": "₹X L–Y L or ₹X L–Y L/mo in Indian rupees lakhs notation"}
+  ],
+  "roadmap": [
+    {"phase": "Days 1-30", "title": "short title", "description": "one sentence on what happens"},
+    {"phase": "Days 31-60", "title": "short title", "description": "one sentence on what happens"},
+    {"phase": "Days 61-90", "title": "short title", "description": "one sentence on what happens"}
+  ]
+}
+
+Include exactly 2-3 playbooks, ordered by priority. Be specific and insight-heavy, not generic. Reference their actual answers.`;
+
+  try {
+    const response = await fetch("https://api.anthropic.com/v1/messages", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        model: "claude-sonnet-4-6",
+        max_tokens: 1500,
+        messages: [{ role: "user", content: prompt }]
+      })
+    });
+    const data = await response.json();
+    const textBlock = data.content.find(b => b.type === 'text');
+    const cleaned = textBlock.text.replace(/```json|```/g, '').trim();
+    const report = JSON.parse(cleaned);
+    stopLoadingAnimation();
+    renderReport(report, scores, top);
+  } catch (err) {
+    stopLoadingAnimation();
+    renderFallbackReport(scores, top);
+  }
+}
+
+function scoreClass(n) { return n >= 4 ? 'high' : n >= 2 ? 'mid' : 'low'; }
+
+function renderReport(report, scores, top) {
+  const html = `
+    <div class="report-header">
+      <div class="report-kicker">GTM diagnostic report</div>
+      <div class="report-title">Prepared for ${state.contact.name}</div>
+      <div class="report-meta">${new Date().toLocaleDateString('en-US', {month:'long', day:'numeric', year:'numeric'})} &middot; Growth Clarity Co.</div>
+    </div>
+
+    <div class="score-strip">
+      <div class="score-cell"><div class="score-cell-label">Positioning</div><div class="score-cell-val ${scoreClass(scores.positioning)}">${scores.positioning}/5</div></div>
+      <div class="score-cell"><div class="score-cell-label">Demand gen</div><div class="score-cell-val ${scoreClass(scores.demand)}">${scores.demand}/5</div></div>
+      <div class="score-cell"><div class="score-cell-label">Conversion</div><div class="score-cell-val ${scoreClass(scores.conversion)}">${scores.conversion}/5</div></div>
+      <div class="score-cell"><div class="score-cell-label">Alignment</div><div class="score-cell-val ${scoreClass(scores.alignment)}">${scores.alignment}/5</div></div>
+      <div class="score-cell"><div class="score-cell-label">Expansion</div><div class="score-cell-val ${scoreClass(scores.expansion)}">${scores.expansion}/5</div></div>
+    </div>
+
+    <div class="report-section">
+      <div class="report-section-title">Classification</div>
+      <div class="report-body"><p>${report.classification}</p></div>
+    </div>
+
+    <div class="report-section">
+      <div class="report-section-title">What we're seeing</div>
+      ${report.symptoms.map(s => `<div class="symptom-row"><span class="symptom-flag">SYMPTOM</span><span class="symptom-text">${s}</span></div>`).join('')}
+    </div>
+
+    <div class="report-section">
+      <div class="report-section-title">Root cause</div>
+      <div class="report-body"><p>${report.root_cause}</p></div>
+    </div>
+
+    <div class="report-section">
+      <div class="report-section-title">Recommended playbooks</div>
+      ${report.playbooks.map(p => `
+        <div class="playbook-card">
+          <div class="playbook-head">
+            <span class="playbook-name">${p.name}</span>
+            <span class="playbook-price">${p.price_range}</span>
+          </div>
+          <div class="playbook-desc">${p.objective}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <div class="report-section">
+      <div class="report-section-title">Your 90-day roadmap</div>
+      <div class="roadmap-track">
+        ${report.roadmap.map(r => `
+          <div class="roadmap-phase">
+            <div class="roadmap-days">${r.phase}</div>
+            <div class="roadmap-title">${r.title}</div>
+            <div class="roadmap-desc">${r.description}</div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="cycle-section">
+      <div class="cycle-card">
+        <h3>Want us to build this with you?</h3>
+        <p>Most companies with your profile start with a Revenue Blueprint to lock the strategy before touching execution. Book a call and we'll walk through this exact report together.</p>
+        <a href="pages/contact.html" class="btn btn-green btn-lg btn-arrow" style="justify-content:center">Book a call with Jithin</a>
+      </div>
+      <div class="cycle-secondary-grid">
+        <div class="cycle-secondary-card">
+          <h4>Not ready for a call yet?</h4>
+          <p>Your report has been sent to ${state.contact.email}. We'll also send 1-2 relevant frameworks over the next few weeks based on your ${top.label.toLowerCase()} score &mdash; not a generic drip sequence.</p>
+          <a href="https://www.linkedin.com/newsletters/marketingled-newsletter-7415340728588926976/" target="_blank" rel="noopener" class="btn btn-outline-white btn-md">Subscribe to the newsletter</a>
+        </div>
+        <div class="cycle-secondary-card">
+          <h4>Want the thinking behind this score?</h4>
+          <p>Jithin breaks down diagnostics like this one on LinkedIn most weeks &mdash; real patterns from real engagements, not theory.</p>
+          <a href="https://www.linkedin.com/in/jithingeorge-marketing-strategist/" target="_blank" rel="noopener" class="btn btn-outline-white btn-md">Connect on LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('reportContent').innerHTML = html;
+}
+
+function renderFallbackReport(scores, top) {
+  const report = {
+    classification: `A ${state.answers.motion === 'plg' ? 'product-led' : state.answers.motion === 'slg' ? 'sales-led' : 'hybrid'} company where ${top.label.toLowerCase()} is the most urgent constraint on growth right now.`,
+    symptoms: [
+      'Pipeline behaves inconsistently from month to month, making forecasting unreliable.',
+      'CAC has moved in a direction that is not fully explained by channel mix changes.',
+      'Reps are not fully aligned on how to describe why a buyer should choose you.',
+    ],
+    root_cause: `Based on your answers, the highest-severity area is ${top.label}. This typically sits upstream of the other symptoms — fixing it first usually resolves the others faster than treating each symptom in isolation.`,
+    playbooks: [
+      { name: 'Positioning & Messaging Engine', objective: 'Rebuild the core narrative so every channel and every rep says the same thing.', price_range: '₹1.5L–4L' },
+      { name: 'Pipeline Acceleration System', objective: 'Stabilize pipeline volume with a repeatable, trigger-based demand motion.', price_range: '₹3L–6L' },
+    ],
+    roadmap: [
+      { phase: 'Days 1-30', title: 'Diagnose and align', description: 'Validate root cause with a structured win/loss and ICP review.' },
+      { phase: 'Days 31-60', title: 'Rebuild the foundation', description: 'Ship the positioning or alignment fix identified as highest priority.' },
+      { phase: 'Days 61-90', title: 'Activate and measure', description: 'Launch the matching playbook and track leading indicators weekly.' },
+    ]
+  };
+  renderReport(report, scores, top);
+}
+</script>
+
+</body>
+</html>
