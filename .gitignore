@@ -1,2 +1,9 @@
-_site/
-.DS_Store
+node_modules/
+.next/
+.env*
+!.env.example
+coverage/
+*.tsbuildinfo
+.vercel/
+.sanity/
+dist/

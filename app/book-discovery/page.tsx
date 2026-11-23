@@ -1,0 +1,7 @@
+import {EnquiryForm} from '@/components/enquiry-form';
+import {Process} from '@/components/page-content';
+import {integrationReady} from '@/lib/integrations';
+import {services} from '@/lib/content';
+export const dynamic='force-dynamic';
+export const metadata={title:'Book Discovery',description:'Submit a growth advisory or content enquiry for review before arranging a conversation.',alternates:{canonical:'/book-discovery'}};
+export default async function Discovery({searchParams}:{searchParams:Promise<{service?:string}>}){const query=await searchParams;const service=services.some(s=>s.id===query.service)?query.service!:'unsure';return <><section className="hero"><div><span className="kicker">Book Discovery</span><h1>Tell us what you’re trying to solve.</h1><p>Share your company context and growth question. We review enquiries before arranging a discovery conversation.</p></div><Process items={['You submit a short enquiry','We review the challenge and fit','We contact you about the next step']}/></section><section className="form-layout"><div><span className="kicker">Start a conversation</span><h2>A focused brief makes a better first conversation.</h2><p>For B2B SaaS and AI companies across the US, UK, India and Europe.</p><p>Submitting this form does not reserve a meeting or commit you to a project.</p><p className="note">Tony Mathew · growth@growthclarityco.com</p></div><EnquiryForm ready={integrationReady()} siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY||''} initialService={service}/></section></>;}

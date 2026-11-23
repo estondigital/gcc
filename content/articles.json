@@ -1,0 +1,743 @@
+[
+  {
+    "slug": "pipeline-volume-quality",
+    "title": "Why pipeline volume doesn’t explain pipeline quality",
+    "pillar": "Growth signals & constraints",
+    "description": "Inspect fit, progression and timing before deciding that you need more leads.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "0",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "A larger pipeline can contain more opportunities without containing more likely customers. Before deciding that acquisition needs to accelerate, establish what changed inside the total. Treat the following as an investigation framework, not a benchmark or a diagnosis.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Start with a comparable cohort",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Choose opportunities created in a defined period and give them enough time to progress. A fresh cohort should not be compared directly with one that has already had a full sales cycle. Record the stage definitions and any changes to qualification rules before calculating conversion.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "3",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Separate three questions",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Fit: Do opportunities match the customer characteristics that your product can serve well? Review use case, operating context and buying conditions—not just company size.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Progression: Where do comparable opportunities stop, slow down or return to an earlier stage? Look at stage ageing alongside conversion.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Value: What happens after a deal closes? A source that creates meetings but poorly matched customers may require a different interpretation.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "7",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Look for explanations, not a single culprit",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "A shift in customer mix, a different qualification threshold or incomplete CRM updates can all change the headline. Segment by a small number of meaningful dimensions, such as source and use case. Avoid slicing the data so finely that a few opportunities determine the result.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Read the records behind the numbers. Speak to the people handling the opportunities and compare their explanations with observed behaviour. Record contradictions rather than smoothing them away.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "A useful review question: Is the issue that fewer suitable buyers are entering, that suitable buyers are not progressing, or that our records cannot reliably distinguish the two?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "11",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "End with a bounded next step",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Choose one explanation to investigate, identify the missing evidence and assign an owner. That could mean a win/loss review, a qualification audit or a comparison of mature cohorts. Agree what evidence would change the decision before changing spend.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "For a structured engagement, explore Pipeline & Revenue Intelligence. If you have a first-hand case, you can contribute it to the research programme.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "slug": "marketing-sales-conversion",
+    "title": "Investigating marketing-to-sales conversion",
+    "pillar": "GTM & revenue intelligence",
+    "description": "Follow one comparable cohort through the handoff to find the next useful question.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "0",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "A weak marketing-to-sales conversion rate is an observation. It does not explain whether the problem is audience fit, qualification, response timing, buyer readiness or reporting. Begin with a shared definition of the handoff and a question the review should resolve.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Write down the handoff",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Identify the event that moves a person or account from marketing to sales. State the entry criteria, the receiving owner and the action expected next. A form submission, an accepted lead and an opportunity are different events; combining them obscures where the process changes.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "3",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Trace one cohort end to end",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Select a defined group entering the handoff in the same period. Follow each record through acceptance, first contact, qualification and opportunity creation. Preserve the denominators at each step and distinguish pending records from confirmed losses.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Capture timestamps when available. A low observed conversion rate may reflect an unfinished process rather than a failed one. If timestamps or statuses are unreliable, make that a finding about evidence quality before drawing a performance conclusion.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "6",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Compare process and buyer explanations",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Are the enquiries relevant to the use case and segment?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Does the buyer understand what happens after submitting?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Do marketing and sales apply the same qualification criteria?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "10",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Who owns records that are not ready for a sales conversation?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Were campaigns, routing rules or staffing changed during the period?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "12",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Use a small review table",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "13",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "For each observed drop, record the signal, possible explanation, available evidence, missing evidence and next action. Keep individual customer details in your authorised systems. A working brief can use aggregate patterns and anonymised examples.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Do not assume that the team where the metric declines caused the decline. Earlier audience choices, later qualification rules and missing records can all affect the same number.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "15",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Change one part deliberately",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "16",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "If the evidence points to a handoff issue, define the adjustment and an observation window. Record concurrent changes so the next review can distinguish a plausible improvement from a different cohort or campaign mix.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "See our evidence-led approach or explore the GTM Operating Model Review for support with responsibilities and operating cadence.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "status": "published"
+  },
+  {
+    "slug": "prioritise-growth-experiments",
+    "title": "Prioritising growth experiments with limited evidence",
+    "pillar": "Experiments & operating models",
+    "description": "Choose a test that can change a decision, then define how you will interpret it.",
+    "body": [
+      {
+        "_type": "block",
+        "_key": "0",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Limited evidence does not mean that every idea deserves a test. A useful experiment addresses an important uncertainty and creates information that can change a decision. Start with that decision rather than a crowded backlog of tactics.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "1",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Name the assumption",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "2",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Write a specific statement about the buyer, process or experience. For example: “Prospects in this segment do not understand the implementation effort.” That is a hypothesis to investigate, not a fact. Explain what observation led to it and list at least one competing explanation.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "3",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Compare candidate tests",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "4",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Use four questions instead of a precision-looking score:",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "5",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Would learning about this assumption change a meaningful business decision?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "6",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Can the test distinguish the main explanation from an alternative?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "7",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Can the team run and review it with the available traffic, time and ownership?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "8",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "What could go wrong, and can the change be reversed?",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "9",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "An interview study, instrumentation check or manual review may be more informative than launching a live experiment when the baseline is unclear.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "10",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Define the interpretation before launch",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "11",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Document the target group, baseline, intervention, comparison and review window. Specify the primary observation and any guardrails. Keep the decision criteria proportionate to the evidence available; a small directional test should not be presented as definitive causal proof.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "12",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "If the team needs a controlled quantitative experiment, agree an appropriate design and analysis plan before launch. Avoid stopping as soon as a favourable result appears or silently changing the metric after seeing the data.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "13",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Make inconclusive a legitimate outcome",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "14",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "A test can support an explanation, weaken it or leave the question unresolved. Record implementation problems, sample limitations and simultaneous changes. An inconclusive result can still identify what must be measured next.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "15",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "A short experiment brief: Decision → assumption → evidence → intervention → comparison → guardrails → review date → owner.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "16",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Close the learning loop",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "17",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "After the review, state whether to adopt, revise, stop or investigate further. Link the decision to what was actually observed. Keep the brief accessible so the next team does not repeat the same uncertainty.",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "18",
+        "style": "normal",
+        "markDefs": [],
+        "children": [
+          {
+            "_type": "span",
+            "_key": "text",
+            "text": "Explore the Growth Experimentation Sprint, or express interest in future practitioner discussions.",
+            "marks": []
+          }
+        ]
+      }
+    ],
+    "status": "published"
+  }
+]

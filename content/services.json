@@ -1,0 +1,152 @@
+[
+  {
+    "id": "growth-constraint-review",
+    "title": "Growth Constraint Review",
+    "division": "advisory",
+    "challenge": "Growth is slowing, but the cause is unclear.",
+    "audience": "Founders and growth leaders with a working GTM motion.",
+    "deliverables": [
+      "Signal and evidence review",
+      "Competing explanations",
+      "Prioritised investigation plan"
+    ],
+    "inputs": "Funnel reports, recent changes and stakeholder context",
+    "value": "Growth is slowing, but the cause is unclear.",
+    "cta": "Discuss this service"
+  },
+  {
+    "id": "pipeline-revenue-intelligence",
+    "title": "Pipeline & Revenue Intelligence",
+    "division": "advisory",
+    "challenge": "Pipeline volume and revenue outcomes tell different stories.",
+    "audience": "Marketing, sales and RevOps teams reviewing acquisition efficiency.",
+    "deliverables": [
+      "Metric definition review",
+      "Segmented pipeline analysis",
+      "Measurement and decision brief"
+    ],
+    "inputs": "Stage definitions, CRM exports and cohort reporting",
+    "value": "Pipeline volume and revenue outcomes tell different stories.",
+    "cta": "Discuss this service"
+  },
+  {
+    "id": "icp-gtm-intelligence",
+    "title": "ICP & GTM Intelligence",
+    "division": "advisory",
+    "challenge": "Your best-fit customers and strongest route to market need clarification.",
+    "audience": "Early-stage founders and teams entering a new segment.",
+    "deliverables": [
+      "ICP hypotheses",
+      "Buyer and positioning review",
+      "GTM priorities"
+    ],
+    "inputs": "Customer conversations, win/loss context and product positioning",
+    "value": "Your best-fit customers and strongest route to market need clarification.",
+    "cta": "Discuss this service"
+  },
+  {
+    "id": "growth-experimentation",
+    "title": "Growth Experimentation Sprint",
+    "division": "advisory",
+    "challenge": "There are many growth ideas and limited evidence to choose between them.",
+    "audience": "Teams ready to test a specific acquisition or lifecycle hypothesis.",
+    "deliverables": [
+      "Experiment brief",
+      "Baseline and comparison design",
+      "Decision and review framework"
+    ],
+    "inputs": "An agreed objective, implementation owner and usable baseline",
+    "value": "There are many growth ideas and limited evidence to choose between them.",
+    "cta": "Discuss this service"
+  },
+  {
+    "id": "gtm-operating-model",
+    "title": "GTM Operating Model Review",
+    "division": "advisory",
+    "challenge": "Marketing, Sales, Product and RevOps are working to different priorities.",
+    "audience": "Established SaaS teams managing multiple segments and handoffs.",
+    "deliverables": [
+      "Ownership and handoff map",
+      "Operating cadence review",
+      "Shared decision framework"
+    ],
+    "inputs": "Team responsibilities, reporting routines and current priorities",
+    "value": "Marketing, Sales, Product and RevOps are working to different priorities.",
+    "cta": "Discuss this service"
+  },
+  {
+    "id": "content-strategy",
+    "title": "Content Strategy & Architecture",
+    "division": "content",
+    "challenge": "Content investment is disconnected from buyer needs.",
+    "audience": "SaaS marketing leaders rebuilding their content and demand plan.",
+    "deliverables": [
+      "Content audit",
+      "ICP and buyer-journey map",
+      "Editorial roadmap"
+    ],
+    "inputs": "Existing content, customer questions and business priorities",
+    "value": "Content investment is disconnected from buyer needs.",
+    "cta": "Discuss this service"
+  },
+  {
+    "id": "product-marketing-content",
+    "title": "Product Marketing & GTM Content",
+    "division": "content",
+    "challenge": "Buyers struggle to understand your product and its value.",
+    "audience": "Product marketing teams launching or repositioning software.",
+    "deliverables": [
+      "Positioning narrative",
+      "Value propositions",
+      "Launch and solution-page content"
+    ],
+    "inputs": "Product demos, approved claims and customer language",
+    "value": "Buyers struggle to understand your product and its value.",
+    "cta": "Discuss this service"
+  },
+  {
+    "id": "demand-generation-content",
+    "title": "Demand Generation Content",
+    "division": "content",
+    "challenge": "Campaigns need a coherent story from first interest to sales conversation.",
+    "audience": "Demand generation leaders supporting a specific audience or offer.",
+    "deliverables": [
+      "Campaign messaging",
+      "Landing page and lead magnet",
+      "Nurture content"
+    ],
+    "inputs": "Campaign objective, target accounts and channel plan",
+    "value": "Campaigns need a coherent story from first interest to sales conversation.",
+    "cta": "Discuss this service"
+  },
+  {
+    "id": "seo-aeo-content",
+    "title": "SEO, AEO & AI Discovery Content",
+    "division": "content",
+    "challenge": "Your content does not answer the questions buyers use to evaluate software.",
+    "audience": "SaaS teams assessing search and AI-assisted discovery opportunities.",
+    "deliverables": [
+      "Intent and question research",
+      "Answer-focused content structure",
+      "Refresh priorities"
+    ],
+    "inputs": "Search performance, existing pages and subject-matter access",
+    "value": "Your content does not answer the questions buyers use to evaluate software.",
+    "cta": "Discuss this service"
+  },
+  {
+    "id": "thought-leadership",
+    "title": "Thought Leadership & Executive Content",
+    "division": "content",
+    "challenge": "The expertise inside your company needs a clear, credible point of view.",
+    "audience": "Founders and executives developing a consistent editorial voice.",
+    "deliverables": [
+      "Expert interviews",
+      "Point-of-view development",
+      "Executive articles and LinkedIn content"
+    ],
+    "inputs": "Executive interviews, original experience and editorial approvals",
+    "value": "The expertise inside your company needs a clear, credible point of view.",
+    "cta": "Discuss this service"
+  }
+]

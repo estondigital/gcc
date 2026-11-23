@@ -1,33 +1,54 @@
-# Growth Clarity Co. — GitHub-ready website
+# Growth Clarity Co. — Next.js website
 
-This package contains the updated 21-page static website, logo, resources, CSS, JavaScript and embedded Tally research form. No installation or framework build is required. Edit the HTML files in site/ directly, or edit the shared site/style.css and site/app.js assets.
+Next.js App Router, TypeScript, Tailwind CSS, a separate Sanity Studio, server-side HubSpot integration, GoDaddy-compatible SMTP, Turnstile and consent-gated GA4. Vercel-compatible. No Supabase dependency.
 
-## Deploy with GitHub Pages
+This is a new source project. The existing Sites website and its Cloudflare D1 research records have not been changed or migrated. No production deployment is authorised by this delivery.
 
-1. Extract this ZIP. Create your GitHub repository and upload the contents of this folder, including the hidden .github folder. Do not upload only the ZIP itself.
-2. In the repository, open Settings → Pages → Build and deployment. Select GitHub Actions.
-3. When you are ready to publish, open Actions → Deploy Growth Clarity website → Run workflow.
-4. Use the Pages URL returned by the deployment. The script handles both a normal /repository-name/ URL and a root/custom-domain URL.
+## Run and review
 
-The workflow is manual: uploading files does not automatically launch the site. GitHub hosting is separate from the private Sites preview. A GitHub Pages deployment can be publicly accessible; a private repository alone does not make the website private. No GitHub deployment or domain change was performed when preparing this package.
+Use Node.js 24 LTS and npm. Run `npm ci`, copy `.env.example` to `.env.local`, then `npm run dev`. Visit http://localhost:3000. Reviewed repository content renders without a CMS account. The form explicitly stays unavailable until its CRM, owner, SMTP and Turnstile settings exist; it never pretends to save a lead locally.
 
-The private-preview banner, noindex metadata, robots.txt restrictions and empty sitemap are preserved from the approved private website. Before an approved public launch, remove the preview banner, review indexing settings, populate sitemap.xml and verify the page-specific canonical URLs, currently set to https://www.growthclarityco.com/. No custom domain or CNAME is assumed in this package.
+Run `npm run lint`, `npm run build`, `npm run typecheck`, and `npm test`. GitHub Actions runs those checks without deploying. `TEST-RESULTS.md` records the checks actually completed for this delivery.
 
-## Other static hosting
+## Phase 1 implementation
 
-Upload the contents of site/ to the hosting document root. Files use root-relative paths. No PHP, database or API server is required.
+- Homepage, two service divisions with ten offers, Approach, About, discovery form and contact/legal pages.
+- Compact dark/green visual system, Bricolage Grotesque headings, Instrument Sans body, responsive layout, keyboard navigation and reduced-motion support.
+- Form fields: name, business email, company, website, stage, GTM model, primary challenge, description, optional desired outcome, selected service and contact consent.
+- Server validation, same-origin checks, streamed request-size limit, honeypot and server-validated Turnstile (including expected hostname and action).
+- HubSpot lookup/create/update by email; a separate associated note preserves each enquiry, its reference and consent notice version. Existing contact ownership is preserved; Tony owns new/unassigned contacts and enquiry notes.
+- Team notification through SMTP; note status records pending notification and SMTP acceptance. SMTP acceptance is not proof of final mailbox delivery.
+- Sanity schemas for pages, services, articles, studies, findings, resources, authors and SEO metadata. Published content is queried server-side with a 60-second cache. If Sanity is unconfigured or temporarily unavailable, reviewed repository pages remain available.
+- Canonical metadata, organisation JSON-LD, sitemap and robots. Previews remain noindex; public indexing and analytics require `PUBLIC_LAUNCH=true` after approval.
 
-## Forms
+## Later phases
 
-- Research uses https://tally.so/r/2jXgEg. A labelled QA submission was accepted by Tally and confirmed by the embedded website flow.
-- Consulting and Contact prepare an email draft addressed to growth@growthclarityco.com. They do not send or store submissions automatically.
-- Platform Interest prepares a draft addressed to demo@growthclarityco.com, shown only on that page.
-- Tally notifications, Google Sheets synchronisation and campaign hidden-field storage require verification in your Tally account. They are not configured by this ZIP.
+Research overview, participation principles, editorial Insights and three original practical guides are present. Study/finding/resource lists have truthful empty states and render published Sanity documents when supplied. New research submissions and newsletter subscriptions are Phase 2; community applications/events are Phase 3; diagnostics and the future platform are Phase 4. No fake study results, testimonials, client logos or product capabilities are included.
 
-Read VALIDATION.md before launch. To retain a simple workflow, use Tally → email notification + Google Sheets → Review → Qualify → Contact → Interview → Follow up.
+Existing research intake remains on the existing deployment; this project does not copy its private records or send research responses to the consulting CRM. Agree the storage and consent workflow before enabling Phase 2 intake. A Supabase database may be added then.
 
-## Analytics and resources
+## Accounts to connect
 
-Google Analytics G-28TWC9G9TJ is installed once through the shared script. Consent is required for analytics; names, emails and form answers are not sent in the custom submission event. The resources and downloads are included in site/resources/ and site/downloads/.
+Follow [SETUP.md](SETUP.md). Do not put passwords or tokens in chat, frontend files, GitHub, `NEXT_PUBLIC_*` secrets or the ZIP. Add private credentials through Vercel's environment-variable UI or a protected local `.env.local`.
 
-GitHub documentation: https://docs.github.com/en/pages/getting-started-with-github-pages/using-custom-workflows-with-github-pages
+Public identifiers currently used: GA4 `G-S6D0BZ3X9L`; intended HubSpot account `246429617`. `G-28TWC9G9TJ` is not a GTM container ID, and is not loaded. No duplicate GTM installation is needed for the direct GA4 integration.
+
+## Source layout
+
+- `app/`: routes, metadata, sitemap, robots and secure enquiry endpoint.
+- `components/`: responsive site, enquiry form and analytics preference UI.
+- `lib/content.ts`, `content/`: reviewed fallback content.
+- `sanity/`, `sanity.config.ts`: editable content schemas and Studio.
+- `scripts/seed-sanity.ts`: dry-run by default; with `--write` it creates missing seed documents without replacing editorial changes.
+- `lib/integrations.ts`: server-only CRM, spam validation and email adapters.
+- `tests/`: validation, delivery semantics and route-boundary tests using mocked providers.
+
+## Operational limits before launch
+
+Live HubSpot permissions, owner mapping, SMTP delivery, Turnstile and Sanity editing must be tested with the actual accounts. This source includes working adapters, not pre-authorised external accounts. Vercel preview deployment also needs account access.
+
+No separate queue/database is introduced in Phase 1. A saved CRM note is the durable enquiry record. If email fails, it remains pending for manual review in HubSpot; there is no automatic retry worker. Common retries reuse a note reference, but concurrent requests or ambiguous provider timeouts can create duplicate notes or notifications. Contact lookup avoids routine duplicate contacts; references allow duplicate enquiry records to be recognised. Exact-once delivery is not promised. Add durable idempotency/outbox storage when that requirement warrants a database.
+
+No broad PII is logged by the enquiry code. Runtime errors log a fixed message and random reference. Configure provider retention, access and monitoring before release. The included privacy/terms describe the implementation and should be approved by the business before public launch.
+
+The `.env.example` contains placeholders only. Do not move the production domain or change DNS until the private preview is reviewed and explicit production approval is given.
