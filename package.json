@@ -14,7 +14,7 @@
     "cms:seed": "tsx scripts/seed-sanity.ts"
   },
   "engines": {
-    "node": ">=22.14.0"
+    "node": "24.x"
   },
   "dependencies": {
     "next": "16.4.6",
