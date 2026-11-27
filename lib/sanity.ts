@@ -10,7 +10,7 @@ export async function getPage(slug:string):Promise<PageContent|null>{
 type SEO={title?:string;description?:string;noIndex?:boolean};
 export type Article=Omit<(typeof articles)[number],'body'> & {body:import('@portabletext/react').PortableTextProps['value'];seo?:SEO;author?:{name:string;bio?:string};publishedAt?:string};
 export async function getArticles():Promise<Article[]>{
- if(client){try{const result=await client.fetch<Article[]>('*[_type=="article" && status=="published"] | order(publishedAt desc){...,"slug":slug.current,"author":author->select(approvedForPublication == true => {name,bio})}',{},{next:{revalidate:60}});if(result.length)return result;}catch{console.error('CMS articles unavailable; using repository guides.');}}
+ if(client){try{const result=await client.fetch<Article[]>('*[_type=="article" && status=="published"] | order(publishedAt desc){...,"slug":slug.current,"author":select(author->approvedForPublication == true => author->{name,bio})}',{},{next:{revalidate:60}});if(result.length)return result;}catch{console.error('CMS articles unavailable; using repository guides.');}}
  return articles;
 }
 export async function getServices(){
