@@ -16,9 +16,14 @@ export function Analytics({enabled,measurementId}:{enabled:boolean;measurementId
  if(!allowed){window.gccTrack=()=>{};return;}
  if(!document.getElementById('gcc-ga')){window.dataLayer=window.dataLayer||[];window.gtag = function () {
   window.dataLayer!.push(arguments);
-};window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});window.gtag('js',new Date());window.gtag('config',measurementId,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+pathname,page_referrer:''});const script=document.createElement('script');script.id='gcc-ga';script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id=GT-NBJ39S8V';document.head.append(script);}
- window.gccTrack=(event,params={})=>{if(!['generate_lead','consulting_form_start','discovery_cta_click','insight_read'].includes(event))return;const safe:Record<string,string>={page_location:location.origin+pathname,page_referrer:''};for(const k of ['service','content_id'])if(params[k]&&/^[a-z0-9-]{1,80}$/.test(params[k]))safe[k]=params[k];window.gtag?.('event',event,safe);};
- window.gtag?.('event','page_view',{page_location:location.origin+pathname,page_referrer:'',page_title:document.title});
+};window.gtag('consent','default',{analytics_storage:'granted',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'});window.gtag('js',new Date());window.gtag('config','GT-NBJ39S8V',{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,page_location:location.origin+pathname,page_referrer:''});const script=document.createElement('script');script.id='gcc-ga';script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id=GT-NBJ39S8V';document.head.append(script);}
+ window.gccTrack=(event,params={})=>{if(!['generate_lead','consulting_form_start','discovery_cta_click','insight_read'].includes(event))return;const safe:Record<string,string>={page_location:location.origin+pathname,page_referrer:''};for(const k of ['service','content_id'])if(params[k]&&/^[a-z0-9-]{1,80}$/.test(params[k]))safe[k]=params[k];window.gtag?.('event',event,{...safe,send_to:measurementId});};
+window.gtag?.('event','page_view',{
+  send_to:measurementId,
+  page_location:location.origin+pathname,
+  page_referrer:'',
+  page_title:document.title
+});
  if(pathname.startsWith('/insights/'))track('insight_read',{content_id:pathname.split('/')[2]});
  },[choice,enabled,measurementId,pathname]);
  useEffect(()=>{const click=(event:MouseEvent)=>{if((event.target as Element).closest?.('[data-discovery]'))track('discovery_cta_click');};document.addEventListener('click',click);return ()=>document.removeEventListener('click',click);},[]);
