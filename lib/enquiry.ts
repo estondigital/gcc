@@ -8,4 +8,23 @@ export function htmlEscape(value:string){return value.replace(/[&<>"']/g,c=>({'&
 export function enquiryText(data:Enquiry){return [`Reference: ${data.reference}`,`Name: ${data.name}`,`Email: ${data.email}`,`Company: ${data.company}`,`Website: ${data.companyWebsite}`,`Stage: ${data.stage}`,`GTM model: ${data.motion}`,`Service: ${data.service}`,`Primary challenge: ${data.challenge}`,`Project description: ${data.description}`,`Desired outcome: ${data.desiredOutcome||'Not supplied'}`,'Contact consent: yes · Notice version 2026-11-18','Enquiry owner: Tony Mathew · growth@growthclarityco.com'].join('\n');}
 export type SaveResult={contactId:string;noteId:string};
 export type Dependencies={save:(data:Enquiry)=>Promise<SaveResult>;notify:(data:Enquiry,result:SaveResult)=>Promise<void>;markNotified:(result:SaveResult,data:Enquiry)=>Promise<void>};
-export async function deliverEnquiry(data:Enquiry,deps:Dependencies){const result=await deps.save(data);let notification:'sent'|'pending_manual_review'='pending_manual_review';try{await deps.notify(data,result);notification='sent';await deps.markNotified(result,data);}catch{console.error('Enquiry notification requires review',data.reference);}return {reference:data.reference,saved:true,notification};}
+export async function deliverEnquiry(data:Enquiry,deps:Dependencies){const result=await deps.save(data);let notification:'sent'|'pending_manual_review'='pending_manual_review';try{await deps.notify(data,result);notification='sent';await deps.markNotified(result,data);}catch (error) {
+  const details = error as {
+    code?: unknown;
+    responseCode?: unknown;
+  } | null;
+
+  console.error('Enquiry notification requires review', {
+    reference: data.reference,
+    stage: notification === 'sent' ? 'update_note' : 'send_email',
+    code:
+      typeof details?.code === 'string' &&
+      /^[A-Z0-9_]{1,40}$/.test(details.code)
+        ? details.code
+        : 'UNKNOWN',
+    responseCode:
+      typeof details?.responseCode === 'number'
+        ? details.responseCode
+        : null
+  });
+}return {reference:data.reference,saved:true,notification};}
