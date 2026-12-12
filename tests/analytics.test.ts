@@ -87,3 +87,14 @@ describe('analytics consent and events',()=>{
     await act(async()=>window.dispatchEvent(new StorageEvent('storage',{key:null})));
   });
 });
+
+it('drops query strings, referrers, arbitrary events and personal parameters',async()=>{
+  history.replaceState({},'', '/?email=private@example.com&utm_content=private');
+  await render();await click('Accept analytics');
+  track('arbitrary_event',{email:'private@example.com'});
+  track('generate_lead',{service:'unsure',name:'Private Person',email:'private@example.com',company:'Private Company',description:'Private notes',content_id:'private@example.com'});
+  expect(events('arbitrary_event')).toHaveLength(0);
+  expect(events('generate_lead')[0][2]).toEqual({service:'unsure',send_to:measurementId,page_location:'https://www.growthclarityco.com/',page_referrer:''});
+  expect(JSON.stringify(commands())).not.toContain('private');
+  history.replaceState({},'', '/');
+});
