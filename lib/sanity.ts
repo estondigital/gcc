@@ -3,8 +3,41 @@ import {createClient} from '@sanity/client';
 import {pages,articles,services,type PageContent} from './content';
 const projectId=process.env.NEXT_PUBLIC_SANITY_PROJECT_ID;
 export const client=projectId?createClient({projectId,dataset:process.env.NEXT_PUBLIC_SANITY_DATASET||'production',apiVersion:'2026-11-01',useCdn:true,perspective:'published',token:process.env.SANITY_READ_TOKEN}):null;
+// Preserve any subsequent editorial changes in Sanity.
+const previousHeroes:Record<string,{title:string;intro:string}>={
+  "home": {
+    "title": "Find what’s constraining growth. Decide what to improve next.",
+    "intro": "Growth Clarity Co. helps B2B SaaS and AI companies investigate growth challenges, strengthen GTM execution, and develop evidence-led content and demand strategies."
+  },
+  "services": {
+    "title": "Better evidence. More focused execution.",
+    "intro": "Choose support around the decision you need to make, with two connected service divisions for B2B software."
+  },
+  "services/growth-advisory": {
+    "title": "Investigate the constraint. Decide with greater clarity.",
+    "intro": "Growth Advisory & Project Services for founders, marketing leaders and revenue teams making consequential growth decisions."
+  },
+  "services/content-services": {
+    "title": "Buyer understanding. Content with a purpose.",
+    "intro": "Content Strategy & Content Services connecting ICP, messaging, discovery and demand for B2B SaaS and AI companies."
+  },
+  "insights": {
+    "title": "Useful questions. Clearer decisions.",
+    "intro": "Practical editorial guides for B2B software teams. These frameworks are not published research results or client case studies."
+  },
+  "contact": {
+    "title": "Start the right conversation.",
+    "intro": "For general questions, email growth@growthclarityco.com. For consulting or content support, submit a discovery enquiry."
+  }
+};
 export async function getPage(slug:string):Promise<PageContent|null>{
- if(client){try{const page=await client.fetch<PageContent|null>('*[_type=="page" && slug.current==$slug][0]{...,"slug":slug.current}',{slug},{next:{revalidate:60}});if(page)return page;}catch{console.error('CMS page fetch unavailable; using reviewed repository content.');}}
+ if(client){try{const page=await client.fetch<PageContent|null>('*[_type=="page" && slug.current==$slug][0]{...,"slug":slug.current}',{slug},{next:{revalidate:60}});if(page){
+ const previous=previousHeroes[slug];
+ const updated=pages[slug];
+ if(previous && updated && page.title===previous.title && page.intro===previous.intro)
+   return {...page,title:updated.title,intro:updated.intro};
+ return page;
+}}catch{console.error('CMS page fetch unavailable; using reviewed repository content.');}}
  return pages[slug]||null;
 }
 type SEO={title?:string;description?:string;noIndex?:boolean};

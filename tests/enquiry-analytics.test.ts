@@ -31,11 +31,15 @@ it('emits one conversion only after a confirmed save and removes the submit form
  await submit();expect(fetchMock).toHaveBeenCalledTimes(1);
  await act(async()=>resolve(reply(201,{saved:true,reference:'test-reference'})));
  expect(mocks.track).toHaveBeenCalledExactlyOnceWith('generate_lead',{service:'unsure'});
+ expect(host.querySelectorAll('details.brief li')).toHaveLength(5);
+ expect(host.querySelectorAll('a[download]')).toHaveLength(2);
+ expect(host.querySelector('details.brief')?.hasAttribute('open')).toBe(false);
  expect(host.querySelector('form')).toBeNull();expect(host.textContent).toContain('test-reference');
  expect(JSON.stringify(mocks.track.mock.calls)).not.toContain('private@example.com');
 });
 it.each([400,403,429,503])('does not count rejected submissions (%s)',async status=>{
  fetchMock.mockResolvedValueOnce(reply(status,{error:'Unable to confirm save'}));await submit();
+ expect(host.querySelector('.brief')).toBeNull();
  expect(mocks.track).not.toHaveBeenCalled();expect(host.querySelector('[role="alert"]')?.textContent).toContain('Unable to confirm save');
  expect(window.turnstile?.reset).toHaveBeenCalled();expect(button().disabled).toBe(true);
 });
