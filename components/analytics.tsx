@@ -44,6 +44,14 @@ function updateConsent(measurementId:string,allowed:boolean){
   if(!allowed){window.gccTrack=()=>{};clearAnalyticsCookies();}
 }
 
+function pageGroup(path:string){
+ const section=path.split('/')[1];
+ if(!section)return 'home';
+ if(section==='insights')return path==='/insights'?'insights':'article';
+ if(['research','resources','services','book-discovery','contact','privacy','terms'].includes(section))return section;
+ return 'company';
+}
+
 export function Analytics({enabled,measurementId}:{enabled:boolean;measurementId:string}){
   const pathname=usePathname();
   const choice=useSyncExternalStore(subscribe,getChoice,serverChoice);
@@ -84,7 +92,7 @@ export function Analytics({enabled,measurementId}:{enabled:boolean;measurementId
     // Consent changes and Strict Mode effect replay are not additional page visits.
     if(!visit.current.sent){
       visit.current.sent=true;
-      window.gtag?.('event','page_view',{send_to:measurementId,page_location:location.origin+pathname,page_referrer:'',page_title:document.title});
+      window.gtag?.('event','page_view',{send_to:measurementId,page_location:location.origin+pathname,page_referrer:'',page_title:document.title,content_group:pageGroup(pathname)});
       if(pathname.startsWith('/insights/'))track('insight_read',{content_id:pathname.split('/')[2]});
     }
   },[choice,enabled,measurementId,pathname]);

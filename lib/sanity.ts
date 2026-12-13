@@ -59,5 +59,17 @@ export async function getServices(){
 export type Publication={_id:string;title:string;slug:string;summary:string;body?:import('@portabletext/react').PortableTextProps['value'];status?:string;limitations?:string;methodology?:string;purpose?:string;eligibility?:string;evidence?:string;fileUrl?:string;seo?:SEO};
 export async function getPublications(type:'researchStudy'|'researchFinding'|'resource'):Promise<Publication[]>{
  if(!client)return [];
- try{return await client.fetch<Publication[]>('*[_type==$type && status=="published"] | order(publishedAt desc){...,"slug":slug.current,"fileUrl":file.asset->url}',{type},{next:{revalidate:60}});}catch{console.error('CMS publication fetch unavailable.');return [];}
+ try{return await client.fetch<Publication[]>('*[_type==$type && status=="published" && defined(slug.current) && (!defined(publishedAt) || dateTime(publishedAt)<=dateTime(now()))] | order(publishedAt desc){...,"slug":slug.current,"fileUrl":file.asset->url}',{type},{next:{revalidate:60}});}catch{console.error('CMS publication fetch unavailable.');return [];}
+}
+
+type SitemapDocument={
+ _type:'page'|'article'|'researchStudy'|'researchFinding'|'resource';
+ slug:string;noIndex?:boolean;_updatedAt?:string;
+};
+export async function getSitemapDocuments():Promise<SitemapDocument[]>{
+ if(!client)return articles.map(({slug})=>({_type:'article',slug}));
+ // Request only published routing metadata. Never send article bodies or author details.
+ return client.withConfig({useCdn:false,perspective:'published'}).fetch<SitemapDocument[]>(
+  '*[defined(slug.current) && (_type=="page" || (_type in ["article","researchStudy","researchFinding","resource"] && status=="published" && (_type!="article" || count(body)>0) && (!defined(publishedAt) || dateTime(publishedAt)<=dateTime(now()))))] | order(_id asc){_type,_updatedAt,"slug":slug.current,"noIndex":seo.noIndex}',
+  {},{next:{revalidate:300}});
 }

@@ -98,3 +98,10 @@ it('drops query strings, referrers, arbitrary events and personal parameters',as
   expect(JSON.stringify(commands())).not.toContain('private');
   history.replaceState({},'', '/');
 });
+
+it('groups new insight pages without sending URL parameters',async()=>{
+ navigation.pathname='/insights/new-guide';
+ await render();await click('Accept analytics');
+ expect(events('page_view')[0][2]).toMatchObject({content_group:'article',page_location:'https://www.growthclarityco.com/insights/new-guide'});
+ navigation.pathname='/';
+});

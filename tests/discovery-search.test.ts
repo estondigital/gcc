@@ -3,9 +3,7 @@ import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import {deliverEnquiry,type Enquiry} from '@/lib/enquiry';
 vi.mock('@/lib/sanity',()=>({
- getPage:async()=>null,
- getPublications:async()=>[],
- getArticles:async()=>[{slug:'private',seo:{noIndex:true}},{slug:'public'}]
+ getSitemapDocuments:async()=>[{_type:'article',slug:'private',noIndex:true},{_type:'article',slug:'public'}]
 }));
 afterEach(()=>vi.unstubAllEnvs());
 it('defaults to a closed site, including for AI search',async()=>{
