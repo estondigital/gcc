@@ -9,7 +9,7 @@ export function Schema({data}:{data:Record<string,unknown>}){
 export function ArticleData({article:a}:{article:Article}){
  return <Schema data={{'@type':'Article',headline:a.title,description:a.description,
  mainEntityOfPage:origin+'/insights/'+a.slug,publisher:company,datePublished:a.publishedAt,
- author:a.author?.name?{'@type':'Person',name:a.author.name,description:a.author.bio}:company}}/>;
+ author:a.author?.name?{'@type':'Person',name:a.author.name,description:a.author.role||a.author.bio}:company}}/>;
 }
 export function ServiceData({path,title,challenge}:{path:string;title:string;challenge:string}){
  return <Schema data={{'@type':'Service',name:title,description:challenge,provider:company,url:origin+'/'+path}}/>;
