@@ -14,6 +14,7 @@ export async function ContentPage({page}:{page:PageContent}){
 }
 
 const examples:Record<string,[string,string,string,string]>={
+ 'startup-growth':['Where does your pipeline slow down?','Share your buyer segment and the stage where progress stalls. Aggregate counts are enough. Leave out customer names.','Discuss your startup pipeline','/book-discovery?service=pipeline-revenue-intelligence'],
  home:['More demos, fewer deals?','Compare the share of demos that reach a sales opportunity by buyer segment. If only one segment slipped, start there before changing the whole campaign.','Explore growth guides','/insights'],
  services:['Do you need a diagnosis or a deliverable?','If leads stall and the cause is unclear, start with advisory. If buyers repeatedly ask the same question, start with a page or sales guide that answers it.','Compare advisory options','/services/growth-advisory'],
  'services/growth-advisory':['What would a pipeline review show?','Illustration only. Two campaigns bring 40 enquiries each. One produces 12 opportunities and the other four. Check deal size, follow-up time and buyer fit before shifting spend. A review can turn that comparison into a decision brief.','Request a pipeline review','/book-discovery?service=pipeline-revenue-intelligence'],
@@ -28,5 +29,7 @@ function BuyerExample({slug}:{slug:string}){
  const item=Object.hasOwn(examples,slug)?examples[slug]:null;
  if(!item)return null;
  const [title,body,label,href]=item;
- return <section className="section"><h2>{title}</h2><p>{body}</p><Link className="text-link" data-discovery={href.startsWith('/book-discovery')||undefined} href={href}>{label} ↗</Link></section>;
+ return <section className="section"><h2>{title}</h2><p>{body}</p><Link className="text-link" data-discovery={href.startsWith('/book-discovery')||undefined} href={href}>{label} ↗</Link>
+  {slug==='services/growth-advisory'&&<p><Link className="text-link" href="/startup-growth">See how buyer mix changes demo conversion ↗</Link></p>}
+ </section>;
 }

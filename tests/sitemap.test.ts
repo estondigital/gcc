@@ -16,6 +16,7 @@ it('refreshes CMS-only pages and publications with clean URLs, stable dates and 
  const items=await sitemap();
  const paths=items.map(item=>new URL(item.url).pathname);
  expect(new Set(paths).size).toBe(paths.length);
+ expect(paths).toContain('/startup-growth');
  expect(paths).toEqual(expect.arrayContaining(['/','/services','/new/page','/research/findings/proof','/research/studies/pilot','/resources/guide']));
  expect(paths).not.toContain('/about');
  expect(paths).not.toContain('/api/enquiries');
