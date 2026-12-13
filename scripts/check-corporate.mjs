@@ -37,7 +37,10 @@ try{
    assert(listed.includes(origin+p));
    assert.doesNotMatch((res.headers.get('x-robots-tag')||'')+' '+value('robots'),/noindex|nofollow/i,p);
   }else if(!launch)assert.match(value('robots'),/noindex.*nofollow/,p);
-  if(live&&p==='/')assert(value('google-site-verification'));
+  if(p==='/'){
+   if(live)assert(value('google-site-verification'));
+   assert.equal(value('msvalidate.01'),'14395AB0D61C069CE9268CA56E8B33D4');
+  }
   assert.equal(doc.querySelector('link[rel=canonical]')?.href,origin+p,p);
   assert(doc.title&&value('description')&&doc.querySelector('h1'),p);
   for(const el of doc.querySelectorAll('script[type="application/ld+json"]'))schemas.add(JSON.parse(el.textContent)['@type']);
