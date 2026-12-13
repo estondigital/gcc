@@ -42,6 +42,12 @@ Ask the first group what stopped them from trying. Give the second group a sampl
 
 Bring one anonymised example, the stage where progress stopped, two possible explanations and the smallest check that could distinguish them. Agree who will run it and when the team will review the result. If the answer changes the target segment, revisit the first decision.
 
+## Further reading
+
+[Christensen Institute - Jobs to Be Done](https://www.christenseninstitute.org/theory/jobs-to-be-done/)
+
+[Intercom - RICE prioritisation](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/)
+
 ---
 
 # Why more SaaS demos can produce fewer sales opportunities
@@ -79,6 +85,12 @@ Choose one explanation to investigate, identify the missing evidence and assign 
 Imagine January brought 40 demos and 12 opportunities. February brought 60 demos and 10 opportunities. Volume rose by half, yet conversion fell from 30% to about 17%. Before cutting a campaign, give both groups the same number of days to progress.
 
 Now separate your target accounts. If 10 of 25 became opportunities in January and 8 of 20 did in February, both groups converted at 40%. The bigger question is why fewer target accounts booked. Review the campaign audience and promise before changing the sales script.
+
+## Further reading
+
+[Google Analytics - Defining and comparing cohorts](https://support.google.com/analytics/answer/9670133?hl=en)
+
+[HubSpot - Contact and company lifecycle stages](https://knowledge.hubspot.com/records/use-lifecycle-stages)
 
 ---
 
@@ -125,6 +137,10 @@ If the evidence points to a handoff issue, define the adjustment and an observat
 Imagine 50 enquiries met the marketing criteria. Sales received 42, contacted 30 and booked 12 conversations. Reporting only 12 out of 50 hides eight missing assignments and twelve assigned leads without recorded outreach.
 
 Pick one record from each gap. Check timestamps, the receiving queue and whether outreach happened outside the CRM. If an assignment rule skipped one region, repair it and compare the next batch before rewriting qualification criteria.
+
+## Further reading
+
+[HubSpot - Contact and company lifecycle stages](https://knowledge.hubspot.com/records/use-lifecycle-stages)
 
 ---
 
@@ -173,3 +189,9 @@ After the review, state whether to adopt, revise, stop or investigate further. L
 Suppose buyers leave after asking about migration. You could redesign the pricing page or show a sample migration plan during the next five calls. The second option lets you hear which step worries buyers before paying for a redesign.
 
 Ask each buyer to explain the next step in their own words. If several misunderstand who moves historical data, revise that section and repeat the exercise. Five calls can expose confusing language. They cannot establish a conversion lift.
+
+## Further reading
+
+[Intercom - RICE prioritisation](https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/)
+
+[Microsoft Research - Planning trustworthy experiments](https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/)

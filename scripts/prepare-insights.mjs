@@ -35,9 +35,13 @@ const drafts=[{slug:'business-framework-stack',pillar:'GTM operating models',tit
  _id:'drafts.'+(i?'article-'+slug:'fcdf60d4-3731-40b7-9f9f-407ea8eaf52a'),_type:'article',status:'review',
  slug:{_type:'slug',current:slug},title,description,pillar,body,seo:{_type:'seoMetadata',title,description}
 }));
-for(const d of drafts){
+const references=["https://www.christenseninstitute.org/theory/jobs-to-be-done/","https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/","https://support.google.com/analytics/answer/9670133?hl=en","https://knowledge.hubspot.com/records/use-lifecycle-stages","https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/"];
+const labels=['Christensen Institute - Jobs to Be Done','Intercom - RICE prioritisation','Google Analytics - Defining and comparing cohorts','HubSpot - Contact and company lifecycle stages','Microsoft Research - Planning trustworthy experiments'];
+for(const [i,d] of drafts.entries()){
+ const block=(key,text,link=false)=>({_type:'block',_key:key,style:link?'normal':'h2',markDefs:link?[{_type:'link',_key:'source',href:references[Number(key.slice(-1))]}]:[],children:[{_key:key+'text',_type:'span',text,marks:link?['source']:[]}]});
+ d.body.push(block('references','Further reading'),...[[0,1],[2,3],[3],[1,4]][i].map(j=>block('reference'+j,labels[j],true)));
  assert(d.title.length<=70 && d.description.length<=170);
  assert.equal(new Set(d.body.map(b=>b._key)).size,d.body.length);
 }
-fs.writeFileSync('docs/insights-review.md',drafts.map(d=>['# '+d.title,d.description,...d.body.map(b=>(b.style==='h2'?'## ':'')+b.children.map(c=>c.text).join(''))].join('\n\n')).join('\n\n---\n\n')+'\n');
+fs.writeFileSync('docs/insights-review.md',drafts.map(d=>['# '+d.title,d.description,...d.body.map(b=>(b.style==='h2'?'## ':'')+b.children.map(c=>b.markDefs?.[0]?.href?'['+c.text+']('+b.markDefs[0].href+')':c.text).join(''))].join('\n\n')).join('\n\n---\n\n')+'\n');
 fs.writeFileSync('content/insights-review.json',JSON.stringify(drafts,null,2)+'\n');

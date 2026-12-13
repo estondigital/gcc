@@ -290,6 +290,64 @@
             "text": "Bring one anonymised example, the stage where progress stopped, two possible explanations and the smallest check that could distinguish them. Agree who will run it and when the team will review the result. If the answer changes the target segment, revisit the first decision."
           }
         ]
+      },
+      {
+        "_type": "block",
+        "_key": "references",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "referencestext",
+            "_type": "span",
+            "text": "Further reading",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "reference0",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "source",
+            "href": "https://www.christenseninstitute.org/theory/jobs-to-be-done/"
+          }
+        ],
+        "children": [
+          {
+            "_key": "reference0text",
+            "_type": "span",
+            "text": "Christensen Institute - Jobs to Be Done",
+            "marks": [
+              "source"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "reference1",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "source",
+            "href": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/"
+          }
+        ],
+        "children": [
+          {
+            "_key": "reference1text",
+            "_type": "span",
+            "text": "Intercom - RICE prioritisation",
+            "marks": [
+              "source"
+            ]
+          }
+        ]
       }
     ],
     "seo": {
@@ -531,6 +589,64 @@
             "_key": "text",
             "marks": [],
             "text": "Now separate your target accounts. If 10 of 25 became opportunities in January and 8 of 20 did in February, both groups converted at 40%. The bigger question is why fewer target accounts booked. Review the campaign audience and promise before changing the sales script."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "references",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "referencestext",
+            "_type": "span",
+            "text": "Further reading",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "reference2",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "source",
+            "href": "https://support.google.com/analytics/answer/9670133?hl=en"
+          }
+        ],
+        "children": [
+          {
+            "_key": "reference2text",
+            "_type": "span",
+            "text": "Google Analytics - Defining and comparing cohorts",
+            "marks": [
+              "source"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "reference3",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "source",
+            "href": "https://knowledge.hubspot.com/records/use-lifecycle-stages"
+          }
+        ],
+        "children": [
+          {
+            "_key": "reference3text",
+            "_type": "span",
+            "text": "HubSpot - Contact and company lifecycle stages",
+            "marks": [
+              "source"
+            ]
           }
         ]
       }
@@ -830,6 +946,42 @@
             "_key": "text",
             "marks": [],
             "text": "Pick one record from each gap. Check timestamps, the receiving queue and whether outreach happened outside the CRM. If an assignment rule skipped one region, repair it and compare the next batch before rewriting qualification criteria."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "references",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "referencestext",
+            "_type": "span",
+            "text": "Further reading",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "reference3",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "source",
+            "href": "https://knowledge.hubspot.com/records/use-lifecycle-stages"
+          }
+        ],
+        "children": [
+          {
+            "_key": "reference3text",
+            "_type": "span",
+            "text": "HubSpot - Contact and company lifecycle stages",
+            "marks": [
+              "source"
+            ]
           }
         ]
       }
@@ -1143,6 +1295,64 @@
             "_key": "text",
             "marks": [],
             "text": "Ask each buyer to explain the next step in their own words. If several misunderstand who moves historical data, revise that section and repeat the exercise. Five calls can expose confusing language. They cannot establish a conversion lift."
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "references",
+        "style": "h2",
+        "markDefs": [],
+        "children": [
+          {
+            "_key": "referencestext",
+            "_type": "span",
+            "text": "Further reading",
+            "marks": []
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "reference1",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "source",
+            "href": "https://www.intercom.com/blog/rice-simple-prioritization-for-product-managers/"
+          }
+        ],
+        "children": [
+          {
+            "_key": "reference1text",
+            "_type": "span",
+            "text": "Intercom - RICE prioritisation",
+            "marks": [
+              "source"
+            ]
+          }
+        ]
+      },
+      {
+        "_type": "block",
+        "_key": "reference4",
+        "style": "normal",
+        "markDefs": [
+          {
+            "_type": "link",
+            "_key": "source",
+            "href": "https://www.microsoft.com/en-us/research/articles/patterns-of-trustworthy-experimentation-pre-experiment-stage/"
+          }
+        ],
+        "children": [
+          {
+            "_key": "reference4text",
+            "_type": "span",
+            "text": "Microsoft Research - Planning trustworthy experiments",
+            "marks": [
+              "source"
+            ]
           }
         ]
       }
