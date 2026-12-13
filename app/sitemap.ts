@@ -8,7 +8,7 @@ export const revalidate=300;
 const origin='https://www.growthclarityco.com/';
 const fixed=['book-discovery','privacy','terms','research/studies','research/findings','resources'];
 const prefixes={article:'insights',researchStudy:'research/studies',researchFinding:'research/findings',resource:'resources'};
-const reserved=/^(?:api|admin|studio|preview|drafts|private|thank-you|login)(?:\/|$)|^(?:consulting|methodology|product)$/;
+const reserved=/^(?:api|admin|studio|preview|drafts|private|thank-you|login)(?:\/|$)|^(?:consulting|methodology|product|scaling-saas)$/;
 
 export default async function sitemap():Promise<MetadataRoute.Sitemap>{
  if(process.env.PUBLIC_LAUNCH!=='true')return [];

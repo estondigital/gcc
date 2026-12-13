@@ -43,6 +43,9 @@ try{
   for(const el of doc.querySelectorAll('script[type="application/ld+json"]'))schemas.add(JSON.parse(el.textContent)['@type']);
   for(const a of doc.links){const u=new URL(a.href);if(u.origin===origin)paths.add(u.pathname)}
  }
+ const legacy=await fetch(base+'/scaling-saas',{redirect:'manual'});
+ assert.equal(legacy.status,308);
+ assert.equal(new URL(legacy.headers.get('location'),base).pathname,'/services/growth-advisory');
  assert.equal((await fetch(base+'/qa-missing-page')).status,404);
  console.log({listed:listed.length,pages,paths:paths.size,schemas});
  for(const type of ['Organization','BreadcrumbList','Service','Article'])assert(schemas.has(type),type);
