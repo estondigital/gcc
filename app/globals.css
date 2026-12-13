@@ -8,3 +8,6 @@
 @media(max-width:480px){.wrap{width:calc(100% - 32px)}nav{gap:14px;font-size:12px;flex-wrap:wrap}.logo{font-size:19px}.header>.outline{padding:8px;font-size:11px}.cards,.fields{grid-template-columns:1fr}.wide{grid-column:auto}.divisions>a{padding:22px}.divisions h3{font-size:26px}.offer summary{font-size:20px}.footer-links{grid-template-columns:1fr 1fr}.process{padding:20px}.process figcaption{flex-wrap:wrap}.process strong{font-size:15px}}
 
 .brief{margin-top:1.5rem;overflow-wrap:anywhere;line-height:1.6}.brief summary{font-weight:700;cursor:pointer}.brief ol{padding-inline-start:1.4rem}.brief li,.brief p{margin-block:.85rem}.brief button{cursor:pointer;font:inherit}
+
+nav.trail{display:block;line-height:1.6;font-size:14px;margin:20px 0 0;overflow-wrap:anywhere}nav.trail a{text-decoration:underline}nav.trail span[aria-hidden]{margin-inline:5px}
+@media(max-width:760px){.header nav{flex-wrap:wrap;gap:12px 18px}.header nav a,.header summary{min-height:32px;display:inline-flex;align-items:center}.prose{overflow-wrap:anywhere}}
