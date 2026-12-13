@@ -6,9 +6,9 @@ export const enquirySchema=z.object({reference:z.uuid(),name:z.string().trim().m
 export type Enquiry=z.infer<typeof enquirySchema>;
 export function htmlEscape(value:string){return value.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]!));}
 export function enquiryText(data:Enquiry){return [`Reference: ${data.reference}`,`Name: ${data.name}`,`Email: ${data.email}`,`Company: ${data.company}`,`Website: ${data.companyWebsite}`,`Stage: ${data.stage}`,`GTM model: ${data.motion}`,`Service: ${data.service}`,`Primary challenge: ${data.challenge}`,`Project description: ${data.description}`,`Desired outcome: ${data.desiredOutcome||'Not supplied'}`,'Contact consent: yes · Notice version 2026-11-18','Enquiry owner: Tony Mathew · growth@growthclarityco.com'].join('\n');}
-export type SaveResult={contactId:string;noteId:string};
+export type SaveResult={contactId:string;noteId:string;duplicate?:boolean;receipt?:"accepted"|"failed"|"skipped"};
 export type Dependencies={save:(data:Enquiry)=>Promise<SaveResult>;notify:(data:Enquiry,result:SaveResult)=>Promise<void>;markNotified:(result:SaveResult,data:Enquiry)=>Promise<void>};
-export async function deliverEnquiry(data:Enquiry,deps:Dependencies){const result=await deps.save(data);let notification:'sent'|'pending_manual_review'='pending_manual_review';try{await deps.notify(data,result);notification='sent';await deps.markNotified(result,data);}catch (error) {
+export async function deliverEnquiry(data:Enquiry,deps:Dependencies){const result=await deps.save(data);if(result.duplicate)return {reference:data.reference,saved:true,notification:"existing_record"};let notification:'sent'|'pending_manual_review'='pending_manual_review';try{await deps.notify(data,result);notification='sent';await deps.markNotified(result,data);}catch (error) {
   const details = error as {
     code?: unknown;
     responseCode?: unknown;

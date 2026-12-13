@@ -18,7 +18,7 @@ describe('HubSpot adapter contract',()=>{
  });
  it('preserves existing contact ownership and reuses a matching enquiry note',async()=>{
   fetchMock.mockResolvedValueOnce(json({id:'c2',properties:{hubspot_owner_id:'456'},associations:{notes:{results:[{id:'n2'}]}}})).mockResolvedValueOnce(json({id:'c2'})).mockResolvedValueOnce(json({results:[{id:'n2',properties:{hs_note_body:'[GCC:'+enquiry().reference+']'}}]}));
-  expect(await saveToHubspot(enquiry())).toEqual({contactId:'c2',noteId:'n2'});
+  expect(await saveToHubspot(enquiry())).toEqual({contactId:'c2',noteId:'n2',duplicate:true});
   expect(JSON.parse(fetchMock.mock.calls[1][1].body).properties.hubspot_owner_id).toBeUndefined();expect(fetchMock).toHaveBeenCalledTimes(3);
  });
  it('stops when HubSpot rejects authentication',async()=>{fetchMock.mockResolvedValueOnce(json({},401));await expect(saveToHubspot(enquiry())).rejects.toThrow('CRM request failed');expect(fetchMock).toHaveBeenCalledTimes(1);});
@@ -34,4 +34,18 @@ describe('SMTP adapter',()=>{
   await notifyTeam(enquiry(),{contactId:'c1',noteId:'n1'});
   expect(nodemailer.createTransport).toHaveBeenCalledWith(expect.objectContaining({secure:true,port:465}));expect(sendMail).toHaveBeenCalledWith(expect.objectContaining({from:'growth@growthclarityco.com',to:'growth@growthclarityco.com',replyTo:'person@example.com'}));expect(close).toHaveBeenCalled();
  });
+});
+
+it.each([true,false])('separates receipt acceptance (%s) from team notification',async accepted=>{
+ const sendMail=vi.fn().mockResolvedValueOnce({accepted:['team']}).mockResolvedValueOnce({accepted:accepted?['visitor']:[]});
+ vi.mocked(nodemailer.createTransport).mockReturnValue({sendMail,close:vi.fn()} as unknown as ReturnType<typeof nodemailer.createTransport>);
+ const data={...enquiry(),email:'visitor@company.test'};
+ const result={contactId:'c',noteId:'n'};
+ await notifyTeam(data,result);
+ expect(result).toHaveProperty('receipt',accepted?'accepted':'failed');
+ const receipt=sendMail.mock.calls[1][0];
+ expect(receipt.to).toBe(data.email);
+ expect(receipt.text).toContain(data.reference);
+ expect(receipt.text).toContain('discovery-questions.txt');
+ expect(receipt.text).not.toContain(data.description);
 });
