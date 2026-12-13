@@ -44,6 +44,20 @@ function updateConsent(measurementId:string,allowed:boolean){
   if(!allowed){window.gccTrack=()=>{};clearAnalyticsCookies();}
 }
 
+// Only classify an exact referring origin after opt-in. Never send the URL.
+function aiSource():Record<string,string>{
+  const sources:Record<string,string>={
+    'https://chatgpt.com':'chatgpt','https://chat.openai.com':'chatgpt',
+    'https://claude.ai':'claude','https://gemini.google.com':'gemini',
+    'https://www.perplexity.ai':'perplexity','https://perplexity.ai':'perplexity',
+    'https://copilot.microsoft.com':'copilot'
+  };
+  if(!document.referrer)return {};
+  try{
+    const origin=new URL(document.referrer).origin;
+    return Object.hasOwn(sources,origin)?{ai_source:sources[origin]}:{};
+  }catch{return {};}
+}
 function pageGroup(path:string){
  const section=path.split('/')[1];
  if(!section)return 'home';
@@ -82,17 +96,18 @@ export function Analytics({enabled,measurementId}:{enabled:boolean;measurementId
       script.id='gcc-ga';script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id=GT-NBJ39S8V';
       document.head.append(script);
     }
+    const source=aiSource();
     window.gccTrack=(event,params={})=>{
       if(getChoice()!=='accepted'){updateConsent(measurementId,false);return;}
       if(!['generate_lead','consulting_form_start','discovery_cta_click','insight_read'].includes(event))return;
-      const safe:Record<string,string>={page_location:location.origin+pathname,page_referrer:''};
+      const safe:Record<string,string>={...source,page_location:location.origin+pathname,page_referrer:''};
       for(const key of ['service','content_id'])if(params[key]&&/^[a-z0-9-]{1,80}$/.test(params[key]))safe[key]=params[key];
       window.gtag?.('event',event,{...safe,send_to:measurementId});
     };
     // Consent changes and Strict Mode effect replay are not additional page visits.
     if(!visit.current.sent){
       visit.current.sent=true;
-      window.gtag?.('event','page_view',{send_to:measurementId,page_location:location.origin+pathname,page_referrer:'',page_title:document.title,content_group:pageGroup(pathname)});
+      window.gtag?.('event','page_view',{...source,send_to:measurementId,page_location:location.origin+pathname,page_referrer:'',page_title:document.title,content_group:pageGroup(pathname)});
       if(pathname.startsWith('/insights/'))track('insight_read',{content_id:pathname.split('/')[2]});
     }
   },[choice,enabled,measurementId,pathname]);
@@ -110,5 +125,5 @@ export function Analytics({enabled,measurementId}:{enabled:boolean;measurementId
     setShow(false);
   }
   if(!(show??(enabled&&!choice)))return null;
-  return <div className="cookie-panel" role="region" aria-label="Analytics preferences"><h2>Optional analytics</h2><p>With your permission, Google Analytics measures page visits and completed enquiries. Form answers and contact details are excluded. You can change your choice here at any time.</p><div className="cookie-actions"><button className="outline" onClick={()=>choose('declined')}>Decline analytics</button><button className="button" onClick={()=>choose('accepted')}>Accept analytics</button><button className="outline" onClick={()=>setShow(false)}>Close</button></div></div>;
+  return <div className="cookie-panel" role="region" aria-label="Analytics preferences"><h2>Optional analytics</h2><p>With your permission, Google Analytics measures page visits, referrals from AI assistants and completed enquiries. Form answers and contact details are excluded. You can change your choice here at any time.</p><div className="cookie-actions"><button className="outline" onClick={()=>choose('declined')}>Decline analytics</button><button className="button" onClick={()=>choose('accepted')}>Accept analytics</button><button className="outline" onClick={()=>setShow(false)}>Close</button></div></div>;
 }

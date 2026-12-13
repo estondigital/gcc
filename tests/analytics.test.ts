@@ -27,6 +27,28 @@ beforeEach(()=>{
 });
 afterEach(async()=>{await act(async()=>root.unmount());vi.restoreAllMocks();});
 
+it.each([
+  ['chatgpt.com','chatgpt'],['claude.ai','claude'],['gemini.google.com','gemini'],
+  ['www.perplexity.ai','perplexity'],['copilot.microsoft.com','copilot']
+])('classifies %s only after consent and excludes conversation details',async(host,source)=>{
+  const ref=vi.spyOn(document,'referrer','get').mockReturnValue('https://'+host+'/private?id=private');
+  await render();
+  expect(ref).not.toHaveBeenCalled();
+  await click('Accept analytics');
+  expect(events('page_view')[0][2]).toMatchObject({ai_source:source,page_referrer:''});
+  navigation.pathname='/book-discovery';await render();
+  track('generate_lead',{ai_source:'spoofed'});
+  expect(events('generate_lead')[0][2]).toMatchObject({ai_source:source,page_referrer:''});
+  expect(JSON.stringify(commands())).not.toContain('private');
+  await preferences();await click('Decline analytics');track('generate_lead');
+  expect(events('generate_lead')).toHaveLength(1);
+});
+it.each(['https://chatgpt.com.example.org/','https://www.google.com/','invalid'])('leaves ambiguous referral %s unclassified',async(url)=>{
+  vi.spyOn(document,'referrer','get').mockReturnValue(url);
+  await render();await click('Accept analytics');
+  expect(events('page_view')[0][2]).not.toHaveProperty('ai_source');
+});
+
 describe('analytics consent and events',()=>{
   it.each(['invalid',JSON.stringify({value:'accepted',at:0}),JSON.stringify({value:'accepted',at:Date.now()+86400000})])('rejects malformed, expired or future consent: %s',async saved=>{
     localStorage.setItem('gcc-analytics-v1',saved);
