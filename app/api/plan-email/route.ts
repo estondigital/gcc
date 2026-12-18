@@ -39,8 +39,8 @@ export async function POST(req:Request){
    if(!await reserve('ip:'+ip)||!await reserve('mail:'+email.toLowerCase()))return result(429)
 
    const tasks=await personalise(entry,req.headers.get('x-vercel-ip-country'),data.ai===true)
-   const pdf=await deliver(entry,email,tasks)
-   return Response.json({accepted:true,ai:!!tasks,pdf:pdf.toString('base64')},{headers:{'Cache-Control':'no-store'}})
+   await deliver(entry,email,tasks)
+   return Response.json({accepted:true,ai:!!tasks},{headers:{'Cache-Control':'no-store'}})
  }catch{return result(503)}
 }
 async function deliver(entry:Plan,email:string,tasks?:string[]){
@@ -55,6 +55,6 @@ async function deliver(entry:Plan,email:string,tasks?:string[]){
   })
   if(!info.accepted.some(a=>String(a).toLowerCase()===email.toLowerCase()))throw Error('recipient rejected')
   if(info.rejected.length)console.warn('Starter plan copy rejected by mail server')
-  return pdf
+
  }finally{smtp.close()}
 }
