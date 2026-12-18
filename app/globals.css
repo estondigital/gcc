@@ -11,3 +11,4 @@
 
 nav.trail{display:block;line-height:1.6;font-size:14px;margin:20px 0 0;overflow-wrap:anywhere}nav.trail a{text-decoration:underline}nav.trail span[aria-hidden]{margin-inline:5px}
 @media(max-width:760px){.header nav{flex-wrap:wrap;gap:12px 18px}.header nav a,.header summary{min-height:32px;display:inline-flex;align-items:center}.prose{overflow-wrap:anywhere}}
+#problems,#problems details{scroll-margin-top:108px}#problems details:target{border-top-color:var(--green)}#problems details:target summary{color:var(--green)}#problems h3{font-size:1.45rem}

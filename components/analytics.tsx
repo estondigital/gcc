@@ -99,7 +99,7 @@ export function Analytics({enabled,measurementId}:{enabled:boolean;measurementId
     const source=aiSource();
     window.gccTrack=(event,params={})=>{
       if(getChoice()!=='accepted'){updateConsent(measurementId,false);return;}
-      if(!['generate_lead','consulting_form_start','discovery_cta_click','insight_read'].includes(event))return;
+      if(!['generate_lead','consulting_form_start','discovery_cta_click','insight_read','service_problem_select'].includes(event))return;
       const safe:Record<string,string>={...source,page_location:location.origin+pathname,page_referrer:''};
       for(const key of ['service','content_id'])if(params[key]&&/^[a-z0-9-]{1,80}$/.test(params[key]))safe[key]=params[key];
       window.gtag?.('event',event,{...safe,send_to:measurementId});
@@ -112,7 +112,11 @@ export function Analytics({enabled,measurementId}:{enabled:boolean;measurementId
     }
   },[choice,enabled,measurementId,pathname]);
   useEffect(()=>{
-    const click=(event:MouseEvent)=>{if(event.target instanceof Element&&event.target.closest('[data-discovery]'))track('discovery_cta_click');};
+    const click=(event:MouseEvent)=>{if(!(event.target instanceof Element))return;
+      const anchor=event.target.closest<HTMLAnchorElement>('a[data-discovery]');
+      if(!anchor)return;
+      const service=new URL(anchor.href).searchParams.get('service')||'unsure';
+      track('discovery_cta_click',{service,...(location.pathname.startsWith('/insights/')?{content_id:location.pathname.split('/')[2]}:{})});};
     document.addEventListener('click',click);
     return ()=>document.removeEventListener('click',click);
   },[]);
