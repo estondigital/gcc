@@ -7,7 +7,7 @@ export function Schema({data}:{data:Record<string,unknown>}){
  return <script type="application/ld+json" dangerouslySetInnerHTML={{__html:json}}/>;
 }
 export function ArticleData({article:a}:{article:Article}){
- return <Schema data={{'@type':'Article',headline:a.title,description:a.description,
+ return <Schema data={{'@type':'Article',headline:a.title,image:a.coverImage?.url,description:a.description,
  mainEntityOfPage:origin+'/insights/'+a.slug,publisher:company,datePublished:a.publishedAt,
  author:a.author?.name?{'@type':'Person',name:a.author.name,description:a.author.role||a.author.bio}:company}}/>;
 }

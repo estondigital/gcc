@@ -41,10 +41,10 @@ export async function getPage(slug:string):Promise<PageContent|null>{
  return pages[slug]||null;
 }
 type SEO={title?:string;description?:string;noIndex?:boolean};
-export type Article=Omit<(typeof articles)[number],'body'> & {body:import('@portabletext/react').PortableTextProps['value'];seo?:SEO;author?:{name:string;bio?:string;role?:string};publishedAt?:string};
+export type Article=Omit<(typeof articles)[number],'body'> & {coverImage?:{url?:string;alt?:string};body:import('@portabletext/react').PortableTextProps['value'];seo?:SEO;author?:{name:string;bio?:string;role?:string};publishedAt?:string};
 export async function getArticles():Promise<Article[]>{
  if(!client)return articles;
- const query='*[_type=="article" && status=="published" && defined(slug.current) && count(body)>0 && (!defined(publishedAt) || dateTime(publishedAt)<=dateTime(now()))] | order(coalesce(publishedAt,_createdAt) desc, _id asc){...,"slug":slug.current,"author":select(approvedByline.articleId == _id && defined(author._ref) && approvedByline.authorId == author._ref && approvedByline.name == author->name => {"name":approvedByline.name,"role":approvedByline.role},author->approvedForPublication == true => author->{name,bio})}';
+ const query='*[_type=="article" && status=="published" && defined(slug.current) && count(body)>0 && (!defined(publishedAt) || dateTime(publishedAt)<=dateTime(now()))] | order(coalesce(publishedAt,_createdAt) desc, _id asc){...,"coverImage":coverImage{alt,"url":asset->url},"slug":slug.current,"author":select(approvedByline.articleId == _id && defined(author._ref) && approvedByline.authorId == author._ref && approvedByline.name == author->name => {"name":approvedByline.name,"role":approvedByline.role},author->approvedForPublication == true => author->{name,bio})}';
  try{
   return await client.fetch<Article[]>(query,{},{next:{revalidate:60}});
  }catch{

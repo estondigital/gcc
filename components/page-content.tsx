@@ -1,3 +1,4 @@
+import {ArticleCover} from '@/components/article-cover';
 import {ServiceData} from './structured';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -6,7 +7,7 @@ import {getArticles,getServices} from '@/lib/sanity';
 export function DiscoveryCTA(){return <section className="section cta"><span className="kicker">A focused first conversation</span><h2>Which growth decision is holding you up?</h2><p>Tell us about your company, the challenge and the decision ahead. We review every enquiry before arranging a conversation.</p><Link className="button" data-discovery href="/book-discovery">Request a discovery conversation ↗</Link></section>;}
 export function Process({items}:{items:string[]}){return <figure className="process"><figcaption>From question to decision <span>GROWTH CLARITY</span></figcaption><ol>{items.map((item,i)=><li key={item}><span>{String(i+1).padStart(2,'0')}</span><strong>{item}</strong></li>)}</ol></figure>;}
 export function Divisions(){return <div className="divisions"><Link href="/services/growth-advisory"><span className="kicker">01 / Advisory & projects</span><h3>Where are you losing<br/>qualified buyers?</h3><p>Compare buyer fit, response times and deal progression before you change targeting or increase spend.</p><strong>Explore Growth Advisory ↗</strong></Link><Link href="/services/content-services"><span className="kicker">02 / Content strategy & services</span><h3>What do buyers need<br/>before they commit?</h3><p>Answer questions about cost, implementation and product fit with a guide your buyer can share internally.</p><strong>Explore Content Services ↗</strong></Link></div>;}
-export async function ArticleCards({all=false}:{all?:boolean}){const list=await getArticles();return <div className="cards">{(all?list:list.slice(0,3)).map(a=><Link className="article-card" key={a.slug} href={'/insights/'+a.slug}><span className="kicker">{a.pillar}</span><h3>{a.title}</h3><p>{a.description}</p><strong>Read the guide ↗</strong></Link>)}</div>;}
+export async function ArticleCards({all=false}:{all?:boolean}){const list=await getArticles();return <div className="cards">{(all?list:list.slice(0,3)).map(a=><Link className="article-card" key={a.slug} href={'/insights/'+a.slug}><ArticleCover article={a} card/><span className="kicker">{a.pillar}</span><h3>{a.title}</h3><p>{a.description}</p><strong>Read the guide ↗</strong></Link>)}</div>;}
 export async function ContentPage({page}:{page:PageContent}){
  const division=page.slug==='services/growth-advisory'?'advisory':page.slug==='services/content-services'?'content':null;
  const offerings=division?(await getServices()).filter(s=>s.division===division):[];
